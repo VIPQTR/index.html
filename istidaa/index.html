@@ -114,6 +114,49 @@
   @media(max-width:365px){.person{font-size:12px}.wheel-item.active .person{font-size:13px}.weekday{font-size:10px}.date{font-size:9.5px}.phone-button{font-size:11px}.selection .focus-name{font-size:13px}}
   @media(max-height:610px){.wheel-shell{--wheel-h:370px}.foot{margin:9px 10px}}
   @media(prefers-reduced-motion:reduce){.wheel-item{transition:none}}
+
+  /* Nine fixed visible entries; only today's highlight advances within the list. */
+  .labels,.wheel-item{grid-template-columns:minmax(0,41fr) minmax(0,16fr) minmax(0,20fr) minmax(0,23fr)}
+  .labels span:first-child{text-align:right;padding-right:8px}
+  .wheel-shell{
+    --item-h:clamp(43px,calc((100dvh - 280px)/9),65px);
+    height:calc(var(--item-h) * 9);
+    overflow:hidden;
+  }
+  .wheel{
+    height:100%;
+    padding:0;
+    overflow:hidden;
+    scroll-snap-type:none;
+    scroll-padding-block:0;
+    touch-action:auto;
+  }
+  .wheel-item{
+    height:var(--item-h);
+    opacity:1;
+    transform:none;
+    cursor:default;
+    scroll-snap-align:none;
+    transition:background .18s linear,color .18s linear;
+  }
+  .wheel-item.near{opacity:1;transform:none}
+  .wheel-shell::before,.wheel-shell::after{display:none}
+  .person{text-align:right;padding-right:8px;font-weight:750;color:var(--black);line-height:1.35}
+  .wheel-item.active .person{color:var(--ad3am);font-weight:850}
+  .selection .focus-name{white-space:normal}
+  @media(max-width:530px){
+    .labels,.wheel-item{grid-template-columns:minmax(0,41fr) minmax(0,16fr) minmax(0,20fr) minmax(0,23fr)}
+    .person{font-size:12.5px;padding-right:4px;line-height:1.3}
+    .wheel-item.active .person{font-size:14px}
+    .labels span:first-child{padding-right:4px}
+  }
+  @media(max-width:365px){
+    .person{font-size:11.5px}
+    .wheel-item.active .person{font-size:12px}
+    .phone-button{font-size:10px}
+    .date{font-size:9px}
+    .weekday{font-size:10px}
+  }
  </style>
 </head>
 <body>
@@ -121,103 +164,67 @@
  <main>
   <div class="guide"><button class="return" id="goToday" type="button">العودة إلى اليوم</button></div>
   <section class="board" aria-label="جدول الاستدعاء المتحرك">
-   <div class="labels" aria-hidden="true"><span>اليوم</span><span>التاريخ</span><span>رقم الهاتف</span></div>
+   <div class="labels" aria-hidden="true"><span>الاسم</span><span>اليوم</span><span>التاريخ</span><span>رقم الهاتف</span></div>
    <div class="wheel-shell">
     <div class="wheel" id="wheel" tabindex="0" aria-label="اسحب لأعلى أو لأسفل للتنقل بين مواعيد الاستدعاء">
-<div class="wheel-item" data-index="0" data-date="2026-12-03" role="group" aria-label="الخميس 2026/12/03">
+<div class="wheel-item" data-index="0" data-date="2026-12-03" role="group" aria-label="الخميس 2026/12/03، يحيى قاسم الخلاقي">
+        <div class="cell person">يحيى قاسم الخلاقي</div>
         <div class="cell weekday">الخميس</div>
         <div class="cell date" dir="ltr">2026/12/03</div>
-        <div class="cell phone"><button class="phone-button" type="button" data-phone="33357667" aria-label="خيارات الاتصال على الرقم 33357667"><b dir="ltr">33357667</b></button></div>
+        <div class="cell phone"><button class="phone-button" type="button" data-name="يحيى قاسم الخلاقي" data-phone="33357667" aria-label="خيارات الاتصال بـ يحيى قاسم الخلاقي على الرقم 33357667"><b dir="ltr">33357667</b></button></div>
     </div>
-<div class="wheel-item" data-index="1" data-date="2026-12-04" role="group" aria-label="الجمعة 2026/12/04">
+<div class="wheel-item" data-index="1" data-date="2026-12-04" role="group" aria-label="الجمعة 2026/12/04، المزمل أبوبكر">
+        <div class="cell person">المزمل أبوبكر</div>
         <div class="cell weekday">الجمعة</div>
         <div class="cell date" dir="ltr">2026/12/04</div>
-        <div class="cell phone"><button class="phone-button" type="button" data-phone="30350041" aria-label="خيارات الاتصال على الرقم 30350041"><b dir="ltr">30350041</b></button></div>
+        <div class="cell phone"><button class="phone-button" type="button" data-name="المزمل أبوبكر" data-phone="30350041" aria-label="خيارات الاتصال بـ المزمل أبوبكر على الرقم 30350041"><b dir="ltr">30350041</b></button></div>
     </div>
-<div class="wheel-item" data-index="2" data-date="2026-12-05" role="group" aria-label="السبت 2026/12/05">
+<div class="wheel-item" data-index="2" data-date="2026-12-05" role="group" aria-label="السبت 2026/12/05، عبدالله جابر المري">
+        <div class="cell person">عبدالله جابر المري</div>
         <div class="cell weekday">السبت</div>
         <div class="cell date" dir="ltr">2026/12/05</div>
-        <div class="cell phone"><button class="phone-button" type="button" data-phone="55262690" aria-label="خيارات الاتصال على الرقم 55262690"><b dir="ltr">55262690</b></button></div>
+        <div class="cell phone"><button class="phone-button" type="button" data-name="عبدالله جابر المري" data-phone="55262690" aria-label="خيارات الاتصال بـ عبدالله جابر المري على الرقم 55262690"><b dir="ltr">55262690</b></button></div>
     </div>
-<div class="wheel-item" data-index="3" data-date="2026-12-06" role="group" aria-label="الأحد 2026/12/06">
+<div class="wheel-item" data-index="3" data-date="2026-12-06" role="group" aria-label="الأحد 2026/12/06، يوسف صالح العمري">
+        <div class="cell person">يوسف صالح العمري</div>
         <div class="cell weekday">الأحد</div>
         <div class="cell date" dir="ltr">2026/12/06</div>
-        <div class="cell phone"><button class="phone-button" type="button" data-phone="30033299" aria-label="خيارات الاتصال على الرقم 30033299"><b dir="ltr">30033299</b></button></div>
+        <div class="cell phone"><button class="phone-button" type="button" data-name="يوسف صالح العمري" data-phone="30033299" aria-label="خيارات الاتصال بـ يوسف صالح العمري على الرقم 30033299"><b dir="ltr">30033299</b></button></div>
     </div>
-<div class="wheel-item" data-index="4" data-date="2026-12-07" role="group" aria-label="الاثنين 2026/12/07">
+<div class="wheel-item" data-index="4" data-date="2026-12-07" role="group" aria-label="الاثنين 2026/12/07، يوسف صالح اليافعي">
+        <div class="cell person">يوسف صالح اليافعي</div>
         <div class="cell weekday">الاثنين</div>
         <div class="cell date" dir="ltr">2026/12/07</div>
-        <div class="cell phone"><button class="phone-button" type="button" data-phone="30753057" aria-label="خيارات الاتصال على الرقم 30753057"><b dir="ltr">30753057</b></button></div>
+        <div class="cell phone"><button class="phone-button" type="button" data-name="يوسف صالح اليافعي" data-phone="30753057" aria-label="خيارات الاتصال بـ يوسف صالح اليافعي على الرقم 30753057"><b dir="ltr">30753057</b></button></div>
     </div>
-<div class="wheel-item" data-index="5" data-date="2026-12-08" role="group" aria-label="الثلاثاء 2026/12/08">
+<div class="wheel-item" data-index="5" data-date="2026-12-08" role="group" aria-label="الثلاثاء 2026/12/08، أحمد الطيب">
+        <div class="cell person">أحمد الطيب</div>
         <div class="cell weekday">الثلاثاء</div>
         <div class="cell date" dir="ltr">2026/12/08</div>
-        <div class="cell phone"><button class="phone-button" type="button" data-phone="70556555" aria-label="خيارات الاتصال على الرقم 70556555"><b dir="ltr">70556555</b></button></div>
+        <div class="cell phone"><button class="phone-button" type="button" data-name="أحمد الطيب" data-phone="70556555" aria-label="خيارات الاتصال بـ أحمد الطيب على الرقم 70556555"><b dir="ltr">70556555</b></button></div>
     </div>
-<div class="wheel-item" data-index="6" data-date="2026-12-09" role="group" aria-label="الأربعاء 2026/12/09">
+<div class="wheel-item" data-index="6" data-date="2026-12-09" role="group" aria-label="الأربعاء 2026/12/09، يحيى قاسم الخلاقي">
+        <div class="cell person">يحيى قاسم الخلاقي</div>
         <div class="cell weekday">الأربعاء</div>
         <div class="cell date" dir="ltr">2026/12/09</div>
-        <div class="cell phone"><button class="phone-button" type="button" data-phone="33357667" aria-label="خيارات الاتصال على الرقم 33357667"><b dir="ltr">33357667</b></button></div>
+        <div class="cell phone"><button class="phone-button" type="button" data-name="يحيى قاسم الخلاقي" data-phone="33357667" aria-label="خيارات الاتصال بـ يحيى قاسم الخلاقي على الرقم 33357667"><b dir="ltr">33357667</b></button></div>
     </div>
-<div class="wheel-item" data-index="7" data-date="2026-12-10" role="group" aria-label="الخميس 2026/12/10">
+<div class="wheel-item" data-index="7" data-date="2026-12-10" role="group" aria-label="الخميس 2026/12/10، المزمل أبوبكر">
+        <div class="cell person">المزمل أبوبكر</div>
         <div class="cell weekday">الخميس</div>
         <div class="cell date" dir="ltr">2026/12/10</div>
-        <div class="cell phone"><button class="phone-button" type="button" data-phone="30350041" aria-label="خيارات الاتصال على الرقم 30350041"><b dir="ltr">30350041</b></button></div>
+        <div class="cell phone"><button class="phone-button" type="button" data-name="المزمل أبوبكر" data-phone="30350041" aria-label="خيارات الاتصال بـ المزمل أبوبكر على الرقم 30350041"><b dir="ltr">30350041</b></button></div>
     </div>
-<div class="wheel-item" data-index="8" data-date="2026-12-11" role="group" aria-label="الجمعة 2026/12/11">
+<div class="wheel-item" data-index="8" data-date="2026-12-11" role="group" aria-label="الجمعة 2026/12/11، عبدالله جابر المري">
+        <div class="cell person">عبدالله جابر المري</div>
         <div class="cell weekday">الجمعة</div>
         <div class="cell date" dir="ltr">2026/12/11</div>
-        <div class="cell phone"><button class="phone-button" type="button" data-phone="55262690" aria-label="خيارات الاتصال على الرقم 55262690"><b dir="ltr">55262690</b></button></div>
-    </div>
-<div class="wheel-item" data-index="9" data-date="2026-12-12" role="group" aria-label="السبت 2026/12/12">
-        <div class="cell weekday">السبت</div>
-        <div class="cell date" dir="ltr">2026/12/12</div>
-        <div class="cell phone"><button class="phone-button" type="button" data-phone="30033299" aria-label="خيارات الاتصال على الرقم 30033299"><b dir="ltr">30033299</b></button></div>
-    </div>
-<div class="wheel-item" data-index="10" data-date="2026-12-13" role="group" aria-label="الأحد 2026/12/13">
-        <div class="cell weekday">الأحد</div>
-        <div class="cell date" dir="ltr">2026/12/13</div>
-        <div class="cell phone"><button class="phone-button" type="button" data-phone="30753057" aria-label="خيارات الاتصال على الرقم 30753057"><b dir="ltr">30753057</b></button></div>
-    </div>
-<div class="wheel-item" data-index="11" data-date="2026-12-14" role="group" aria-label="الاثنين 2026/12/14">
-        <div class="cell weekday">الاثنين</div>
-        <div class="cell date" dir="ltr">2026/12/14</div>
-        <div class="cell phone"><button class="phone-button" type="button" data-phone="70556555" aria-label="خيارات الاتصال على الرقم 70556555"><b dir="ltr">70556555</b></button></div>
-    </div>
-<div class="wheel-item" data-index="12" data-date="2026-12-15" role="group" aria-label="الثلاثاء 2026/12/15">
-        <div class="cell weekday">الثلاثاء</div>
-        <div class="cell date" dir="ltr">2026/12/15</div>
-        <div class="cell phone"><button class="phone-button" type="button" data-phone="33357667" aria-label="خيارات الاتصال على الرقم 33357667"><b dir="ltr">33357667</b></button></div>
-    </div>
-<div class="wheel-item" data-index="13" data-date="2026-12-16" role="group" aria-label="الأربعاء 2026/12/16">
-        <div class="cell weekday">الأربعاء</div>
-        <div class="cell date" dir="ltr">2026/12/16</div>
-        <div class="cell phone"><button class="phone-button" type="button" data-phone="30350041" aria-label="خيارات الاتصال على الرقم 30350041"><b dir="ltr">30350041</b></button></div>
-    </div>
-<div class="wheel-item" data-index="14" data-date="2026-12-17" role="group" aria-label="الخميس 2026/12/17">
-        <div class="cell weekday">الخميس</div>
-        <div class="cell date" dir="ltr">2026/12/17</div>
-        <div class="cell phone"><button class="phone-button" type="button" data-phone="55262690" aria-label="خيارات الاتصال على الرقم 55262690"><b dir="ltr">55262690</b></button></div>
-    </div>
-<div class="wheel-item" data-index="15" data-date="2026-12-18" role="group" aria-label="الجمعة 2026/12/18">
-        <div class="cell weekday">الجمعة</div>
-        <div class="cell date" dir="ltr">2026/12/18</div>
-        <div class="cell phone"><button class="phone-button" type="button" data-phone="30033299" aria-label="خيارات الاتصال على الرقم 30033299"><b dir="ltr">30033299</b></button></div>
-    </div>
-<div class="wheel-item" data-index="16" data-date="2026-12-19" role="group" aria-label="السبت 2026/12/19">
-        <div class="cell weekday">السبت</div>
-        <div class="cell date" dir="ltr">2026/12/19</div>
-        <div class="cell phone"><button class="phone-button" type="button" data-phone="30753057" aria-label="خيارات الاتصال على الرقم 30753057"><b dir="ltr">30753057</b></button></div>
-    </div>
-<div class="wheel-item" data-index="17" data-date="2026-12-20" role="group" aria-label="الأحد 2026/12/20">
-        <div class="cell weekday">الأحد</div>
-        <div class="cell date" dir="ltr">2026/12/20</div>
-        <div class="cell phone"><button class="phone-button" type="button" data-phone="70556555" aria-label="خيارات الاتصال على الرقم 70556555"><b dir="ltr">70556555</b></button></div>
+        <div class="cell phone"><button class="phone-button" type="button" data-name="عبدالله جابر المري" data-phone="55262690" aria-label="خيارات الاتصال بـ عبدالله جابر المري على الرقم 55262690"><b dir="ltr">55262690</b></button></div>
     </div>
     </div>
    </div>
    <div class="selection" aria-live="polite" aria-atomic="true">
-    <div><div class="caption" id="selectionCaption">الدور المحدد</div><div class="focus-name">الأسماء مخفية مؤقتاً</div></div>
+    <div><div class="caption" id="selectionCaption">الدور المحدد</div><div class="focus-name" id="selectionName">—</div></div>
     <div class="selected-date"><time id="selectionDate" datetime="">—</time><span class="date-badge" id="selectionBadge">—</span></div>
    </div>
   </section>
@@ -239,10 +246,11 @@
    // The same six employees recur in exactly the same order, one per calendar day.
    const originals=Array.from(wheel.querySelectorAll('.wheel-item'));
    const staff=originals.slice(0,6).map(row=>({
+     name:row.querySelector('.person').textContent.trim(),
      phone:row.querySelector('.phone-button').dataset.phone,
      template:row
    }));
-   if(staff.length!==6 || new Set(staff.map(p=>p.phone)).size!==6 ||
+   if(staff.length!==6 || new Set(staff.map(p=>p.name)).size!==6 ||
      staff.some(p=>!/^\d{8}$/.test(p.phone)))return;
 
    const DAY=86400000;
@@ -266,14 +274,16 @@
      const row=entry.template.cloneNode(true);
      row.dataset.index=String(offset);
      row.dataset.date=date;
-     row.setAttribute('aria-label',weekday+' '+date.replaceAll('-','/'));
+     row.setAttribute('aria-label',weekday+' '+date.replaceAll('-','/')+'، '+entry.name);
      row.classList.remove('active','near');
      row.removeAttribute('aria-current');
+     row.querySelector('.person').textContent=entry.name;
      row.querySelector('.weekday').textContent=weekday;
      row.querySelector('.date').textContent=date.replaceAll('-','/');
      const phone=row.querySelector('.phone-button');
+     phone.dataset.name=entry.name;
      phone.dataset.phone=entry.phone;
-     phone.setAttribute('aria-label','خيارات الاتصال على الرقم '+entry.phone);
+     phone.setAttribute('aria-label','خيارات الاتصال بـ '+entry.name+' على الرقم '+entry.phone);
      phone.querySelector('b').textContent=entry.phone;
      return row;
    }
@@ -309,57 +319,26 @@
        else row.removeAttribute('aria-current');
      });
      const delta=dateDelta(selected.dataset.date);
+     document.getElementById('selectionName').textContent=selected.querySelector('.person').textContent;
      document.getElementById('selectionDate').textContent=selected.dataset.date.replaceAll('-','/');
      document.getElementById('selectionDate').dateTime=selected.dataset.date;
      document.getElementById('selectionBadge').textContent=labelDelta(delta);
      document.getElementById('selectionCaption').textContent=delta===0?'المكلّف بالاستدعاء اليوم':'المكلّف بالاستدعاء في اليوم المحدد';
    }
-   function closest(){
-     const center=wheel.getBoundingClientRect().top+wheel.clientHeight/2;
-     let best=0,dist=Infinity;
-     rows.forEach((row,i)=>{
-       const rect=row.getBoundingClientRect();
-       const distance=Math.abs((rect.top+rect.bottom)/2-center);
-       if(distance<dist){dist=distance;best=i;}
-     });
-     showSelection(best);
-   }
-   function jump(index,behavior='smooth'){
-     index=Math.max(0,Math.min(rows.length-1,index));
-     const row=rows[index];
-     if(!row)return;
-     const y=row.offsetTop+(row.offsetHeight-wheel.clientHeight)/2;
-     wheel.scrollTo({top:y,behavior});
-     showSelection(index);
-   }
-   function jumpToday(){
+   // All nine rows remain visible and stationary.
+   // The automatic highlight follows today's offset within each nine-day batch.
+   function highlightToday(){
      const offset=Math.max(0,Math.round((todayLocal()-baseUtc)/DAY));
      if(offset<rangeStart || offset>rangeEnd)resetWindow(offset);
-     jump(offset-rangeStart,'instant');
+     showSelection(offset-rangeStart);
    }
    wheel.addEventListener('click',event=>{
      const button=event.target.closest('.phone-button');
-     if(button){openContact(button);return;}
-     const row=event.target.closest('.wheel-item');
-     if(row)jump(rows.indexOf(row));
+     if(button)openContact(button);
    });
-   wheel.addEventListener('scroll',()=>{
-     if(ticking)return;
-     ticking=true;
-     requestAnimationFrame(()=>{closest();ticking=false;});
-   },{passive:true});
-   wheel.addEventListener('keydown',event=>{
-     if(event.target.closest('button'))return;
-     if(['ArrowDown','ArrowUp','Home','End'].includes(event.key)){
-       event.preventDefault();
-       const index=event.key==='Home'?0:event.key==='End'?rows.length-1:activeIndex+(event.key==='ArrowDown'?1:-1);
-       jump(index);
-     }
-   });
-   returnBtn.addEventListener('click',jumpToday);
+   returnBtn.addEventListener('click',highlightToday);
    resetWindow(todayOffset);
-   requestAnimationFrame(jumpToday);
-   window.addEventListener('resize',()=>jump(activeIndex<0?Math.max(0,todayOffset-rangeStart):activeIndex,'instant'));
+   highlightToday();
    // The app may remain open in the iOS home-screen web app past midnight.
    function checkNewDay(){if(todayLocal()!==openedOn)location.reload();}
    window.addEventListener('pageshow',checkNewDay);
@@ -372,7 +351,7 @@
    function close(){modal.hidden=true;if(trigger && trigger.isConnected)trigger.focus();}
    function openContact(button){
      trigger=button;
-     document.getElementById('contactTitle').textContent='خيارات التواصل';
+     document.getElementById('contactTitle').textContent=button.dataset.name;
      document.getElementById('contactNumber').textContent=button.dataset.phone;
      document.getElementById('callLink').href='tel:+974'+button.dataset.phone;
      document.getElementById('waLink').href='https://wa.me/974'+button.dataset.phone;
