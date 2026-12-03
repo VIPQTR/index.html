@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8A1538">
+<meta name="robots" content="noindex,nofollow">
+<title>صفحة التحكم | كشف الاستدعاء</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;color:#1c1c1c;background:#faf9f7;--maroon:#8A1538;--gold:#A29475;--border:#ddd5cb;--muted:#6a6464;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh}
+button,input,select{font:inherit}
+header{background:var(--maroon);color:white;padding:calc(20px + env(safe-area-inset-top,0px)) 16px 24px}
+.wrap{max-width:970px;margin:auto}
+.head{display:flex;align-items:center;gap:12px}
+header h1{font-size:24px;margin:0 0 5px}
+header p{margin:0;opacity:.94;font-size:13px;line-height:1.8}
+.logo{width:54px;height:54px;border-radius:13px}
+main{padding:17px 14px 40px}
+.notice{background:#fff8e9;border:1px solid #e1c993;color:#523f15;padding:13px 16px;border-radius:13px;font-size:13px;line-height:1.9;margin-bottom:17px}
+h2{font-size:19px;margin:0}
+section{background:white;border:1px solid var(--border);border-radius:16px;margin:0 0 16px;padding:17px;box-shadow:0 5px 20px #3e302009}
+.sub{color:var(--muted);line-height:1.8;font-size:13px;margin:7px 0 17px}
+.form-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px;align-items:end}
+label{display:block;font-weight:750;font-size:13px;margin-bottom:7px}
+input,select{background:#fff;border:1px solid #bfb8b4;border-radius:10px;padding:12px 10px;width:100%;min-height:45px;color:#1d1d1d}
+input:focus,select:focus{border-color:var(--maroon);outline:2px solid #8a15382c}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.actions{margin-top:14px}
+button,.linkbtn{border-radius:10px;border:1px solid var(--border);padding:10px 15px;min-height:42px;cursor:pointer;background:white;color:#292929;font-weight:700}
+button:disabled{opacity:.38;cursor:not-allowed}
+.primary{background:var(--maroon);color:white;border-color:var(--maroon)}
+.secondary{background:#f2eae1}
+.danger{color:#952332;border-color:#edc9ce}
+.linkbtn{display:inline-flex;align-items:center;text-decoration:none}
+.status{font-size:13px;line-height:1.7;min-height:22px}
+.error{color:#9b2035}.success{color:#276042}
+.empty{border:1px dashed var(--border);border-radius:11px;padding:14px;color:var(--muted);text-align:center;font-size:13px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #eee8e0;border-radius:11px;padding:11px 12px;margin-top:8px}
+.item strong{font-size:14px;display:block;line-height:1.6}
+.item small{font-size:12px;color:var(--muted);display:block}
+.item .controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.smallbtn{min-height:35px;padding:6px 10px;font-size:12px}
+.tag{background:#f1e7d3;color:#513a24;border-radius:8px;font-weight:750;padding:4px 8px;font-size:12px;display:inline-block}
+.counter{font-size:12px;color:var(--muted)}
+.preview{overflow-x:auto;border:1px solid var(--border);border-radius:11px}
+table{border-collapse:collapse;width:100%;min-width:475px}
+th{background:#f6f1eb;font-size:12px;text-align:right}
+td{font-size:13px}
+th,td{border-bottom:1px solid #e7e1d9;padding:10px 9px}
+tr:last-child td{border-bottom:0}
+tr.today{background:#f4e9e1;font-weight:750}
+tr.unavailable{background:#fff5ef}
+.small{color:var(--muted);font-size:12px;line-height:1.8}
+.divider{height:1px;background:#eee8e0;margin:15px 0}
+footer{font-size:12px;color:var(--muted);text-align:center;padding:6px 12px}
+@media(max-width:650px){.form-grid{grid-template-columns:1fr 1fr}.form-grid>.person-select{grid-column:1/-1}.head h1{font-size:21px}.item{align-items:flex-start}.item .controls{justify-content:flex-end}}
+@media(max-width:380px){.form-grid{grid-template-columns:1fr}.form-grid>.person-select{grid-column:auto}.item{flex-direction:column;align-items:stretch}.item .controls{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<header><div class="wrap head">
+<img class="logo" src="../icon.png" width="54" height="54" alt="">
+<div><h1>صفحة التحكم</h1><p>كشف الاستدعاء اليومي — إدارة الموظفين وفترات عدم التواجد</p></div>
+</div></header>
+<main class="wrap">
+<div class="notice"><strong>وضع المسودة:</strong> هذه صفحة تحكم منفصلة تعمل الآن على جهازك. حفظ التعديلات هنا محلي فقط ولا يغير الكشف المنشور للموظفين. يمكن تصدير الإعدادات لإرسالها للنشر. النشر المباشر والصلاحيات الإدارية يحتاجان ربطاً آمناً بقاعدة بيانات وتسجيل دخول.</div>
+<section aria-labelledby="unavailable-heading">
+<div class="row" style="justify-content:space-between"><h2 id="unavailable-heading">غير متواجد</h2><span id="periodCount" class="counter">0 فترات</span></div>
+<p class="sub">حدد الموظف وفترة عدم التواجد. يُحسب تاريخ البداية وتاريخ النهاية ضمن الفترة. لا تُعد المناوبات الواقعة خلالها منفذة.</p>
+<form id="periodForm" novalidate>
+<div class="form-grid">
+<div class="person-select"><label for="person">الموظف</label><select id="person" required></select></div>
+<div><label for="fromDate">من (تاريخ)</label><input type="date" id="fromDate" required></div>
+<div><label for="toDate">إلى (تاريخ)</label><input type="date" id="toDate" required></div>
+</div>
+<div class="actions row"><button type="submit" class="primary">إضافة فترة غير متواجد</button><span class="status" id="periodMessage" role="status"></span></div>
+</form>
+<div class="divider"></div><div id="periods"></div>
+</section>
+<section aria-labelledby="employees-heading">
+<div class="row" style="justify-content:space-between"><h2 id="employees-heading">ترتيب الموظفين</h2><span id="employeeCount" class="counter"></span></div>
+<p class="sub">يمكن تعديل الاسم والرقم وتحريك الموظف في ترتيب الدورة. لن يتغيّر الكشف المنشور حتى تُنشر الإعدادات.</p>
+<div id="employees"></div>
+<div class="divider"></div>
+<form id="employeeForm" class="row" novalidate>
+<div style="flex:2;min-width:160px"><label for="employeeName">اسم موظف جديد</label><input id="employeeName" placeholder="الاسم الكامل" maxlength="90" required></div>
+<div style="flex:1;min-width:130px"><label for="employeePhone">رقم الهاتف</label><input id="employeePhone" type="tel" inputmode="numeric" maxlength="8" placeholder="8 أرقام" dir="ltr" required></div>
+<div style="align-self:end"><button type="submit" class="primary">إضافة موظف</button></div>
+</form>
+<div class="status" id="employeeMessage" role="status"></div>
+</section>
+<section aria-labelledby="preview-heading">
+<h2 id="preview-heading">معاينة الكشف</h2>
+<p class="sub">تظهر 9 مناوبات لكل كشف، بداية من الخميس 3 ديسمبر 2026. عند انتهاء التسع، يبدأ كشف جديد مع استمرار ترتيب الموظفين. الفترات «غير متواجد» تظهر للمراجعة ولا تعيّن بديلاً تلقائياً.</p>
+<div class="row" style="margin-bottom:12px">
+<div><label for="previewDate">عرض الكشف الذي يحتوي على تاريخ</label><input id="previewDate" type="date"></div>
+<button type="button" id="previewToday" class="secondary" style="align-self:end">كشف اليوم</button>
+</div>
+<div id="preview" class="preview"></div>
+<p class="small" id="previewRange"></p>
+</section>
+<section aria-labelledby="save-heading">
+<h2 id="save-heading">حفظ المسودة وتصديرها</h2>
+<p class="sub">زر الحفظ يحفظ على هذا الجهاز فقط. التصدير ينتج ملف JSON يمكن إرساله لتحديث بيانات الموقع مستقبلاً.</p>
+<div class="row">
+<button id="save" class="primary" type="button">حفظ المسودة على هذا الجهاز</button>
+<button id="export" type="button">تصدير الإعدادات JSON</button>
+<button id="reset" class="danger" type="button">استعادة البيانات الأصلية</button>
+<a class="linkbtn" href="../">فتح كشف الموظفين</a>
+</div>
+<div class="status" id="saveMessage" role="status" style="margin-top:10px"></div>
+</section>
+<footer>هذه الصفحة لا تتطلب تسجيل دخول حالياً؛ لذلك لا تستخدمها لنشر تغييرات مباشرة أو لتخزين معلومات سرية.</footer>
+</main>
+<script>
+(()=>{
+'use strict';
+const BASE='2026-12-03',KEY='istidaa_control_draft_v1';
+const original=[
+ {id:'33357667',name:'يحيى قاسم الخلاقي',phone:'33357667'},
+ {id:'30350041',name:'المزمل أبوبكر',phone:'30350041'},
+ {id:'55262690',name:'عبدالله جابر المري',phone:'55262690'},
+ {id:'30033299',name:'يوسف صالح العمري',phone:'30033299'},
+ {id:'30753057',name:'يوسف صالح اليافعي',phone:'30753057'},
+ {id:'70556555',name:'أحمد الطيب',phone:'70556555'}
+];
+const clone=x=>JSON.parse(JSON.stringify(x));
+const initial=()=>({version:1,baseDate:BASE,employees:clone(original),unavailable:[]});
+let state=initial(),dirty=false;
+const $=id=>document.getElementById(id);
+function dateValue(s){return /^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.parse(s+'T00:00:00Z'))?s:null;}
+function dayMs(s){return Date.parse(s+'T00:00:00Z');}
+function iso(ms){return new Date(ms).toISOString().slice(0,10);}
+function today(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
+function el(type,text,className){const x=document.createElement(type);if(text!==undefined)x.textContent=text;if(className)x.className=className;return x;}
+function markDirty(){dirty=true;$('saveMessage').textContent='هناك تعديلات لم تُحفظ على هذا الجهاز.';}
+function notify(id,text,isError){const n=$(id);n.textContent=text;n.className='status '+(isError?'error':'success');}
+function validate(s){
+ if(!s||s.version!==1||s.baseDate!==BASE||!Array.isArray(s.employees)||!Array.isArray(s.unavailable))return false;
+ if(s.employees.length<1||s.employees.length>100)return false;
+ const ids=new Set(),phones=new Set();
+ for(const p of s.employees){
+  if(typeof p.id!=='string'||typeof p.name!=='string'||!p.name.trim()||p.name.length>90||!/^\d{8}$/.test(p.phone)||ids.has(p.id)||phones.has(p.phone))return false;
+  ids.add(p.id);phones.add(p.phone);
+ }
+ for(const p of s.unavailable)if(typeof p.id!=='string'||!ids.has(p.employeeId)||!dateValue(p.from)||!dateValue(p.to)||p.from>p.to)return false;
+ return true;
+}
+try{const old=localStorage.getItem(KEY);if(old){const parsed=JSON.parse(old);if(validate(parsed))state=parsed;}}catch(_){}
+function personName(id){return state.employees.find(p=>p.id===id)?.name||'—';}
+function updateSelect(){
+ const current=$('person').value;
+ $('person').replaceChildren();
+ for(const person of state.employees){
+  const option=el('option',person.name);option.value=person.id;$('person').appendChild(option);
+ }
+ if(state.employees.some(p=>p.id===current))$('person').value=current;
+}
+function makeButton(label,action,id,cls=''){
+ const b=el('button',label,'smallbtn '+cls);b.type='button';b.dataset.action=action;b.dataset.id=id;return b;
+}
+function renderPeriods(){
+ updateSelect();
+ const target=$('periods');target.replaceChildren();
+ const periods=[...state.unavailable].sort((a,b)=>a.from.localeCompare(b.from)||personName(a.employeeId).localeCompare(personName(b.employeeId)));
+ $('periodCount').textContent=periods.length+' فترات';
+ if(!periods.length){target.appendChild(el('div','لا توجد أي فترات «غير متواجد» مسجلة.','empty'));return;}
+ for(const item of periods){
+  const box=el('div',undefined,'item');
+  const detail=el('div');detail.appendChild(el('strong',personName(item.employeeId)));detail.appendChild(el('small','من '+item.from+' إلى '+item.to+' — شامل اليومين'));
+  const buttons=el('div',undefined,'controls');buttons.appendChild(el('span','غير متواجد','tag'));buttons.appendChild(makeButton('حذف','remove-period',item.id,'danger'));
+  box.append(detail,buttons);target.appendChild(box);
+ }
+}
+function renderEmployees(){
+ const target=$('employees');target.replaceChildren();$('employeeCount').textContent=state.employees.length+' موظفين';
+ for(let i=0;i<state.employees.length;i++){
+  const person=state.employees[i];
+  const box=el('div',undefined,'item');
+  const detail=el('div');detail.appendChild(el('strong',(i+1)+'. '+person.name));detail.appendChild(el('small',person.phone));
+  const controls=el('div',undefined,'controls');
+  const up=makeButton('للأعلى','up',person.id),down=makeButton('للأسفل','down',person.id);
+  up.disabled=i===0;down.disabled=i===state.employees.length-1;
+  controls.append(up,down,makeButton('تعديل','edit',person.id),makeButton('حذف','delete',person.id,'danger'));
+  box.append(detail,controls);target.appendChild(box);
+ }
+}
+function renderPreview(){
+ const val=dateValue($('previewDate').value)||today();
+ const start=Math.max(0,Math.floor((dayMs(val)-dayMs(BASE))/86400000));
+ const batch=Math.floor(start/9),first=batch*9;
+ const table=el('table'),thead=el('thead'),tr=el('tr');
+ for(const heading of ['التاريخ','الاسم','رقم الهاتف','الحالة'])tr.appendChild(el('th',heading));
+ thead.appendChild(tr);table.appendChild(thead);
+ const body=el('tbody');
+ const weekdays=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+ const todayStr=today();let issues=0;
+ for(let i=0;i<9;i++){
+  const offset=first+i,date=iso(dayMs(BASE)+offset*86400000);
+  const person=state.employees[offset%state.employees.length];
+  const unavailable=state.unavailable.some(p=>p.employeeId===person.id&&p.from<=date&&date<=p.to);
+  const row=el('tr');if(date===todayStr)row.classList.add('today');if(unavailable){row.classList.add('unavailable');issues++;}
+  const wd=weekdays[new Date(dayMs(date)).getUTCDay()];
+  for(const value of [wd+' '+date,person.name,person.phone,unavailable?'غير متواجد — يحتاج بديل':'مجدول'])row.appendChild(el('td',value));
+  body.appendChild(row);
+ }
+ table.appendChild(body);$('preview').replaceChildren(table);
+ $('previewRange').textContent='الفترة: '+iso(dayMs(BASE)+first*86400000)+' إلى '+iso(dayMs(BASE)+(first+8)*86400000)+(issues?' — '+issues+' مناوبة تتعارض مع عدم التواجد، ولم يُحدّد لها بديل بعد.':'');
+}
+function render(){renderPeriods();renderEmployees();renderPreview();}
+$('periodForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const employeeId=$('person').value,from=$('fromDate').value,to=$('toDate').value;
+ if(!state.employees.some(p=>p.id===employeeId))return notify('periodMessage','اختر موظفاً صحيحاً.',true);
+ if(!dateValue(from)||!dateValue(to))return notify('periodMessage','أدخل تاريخ البداية والنهاية.',true);
+ if(from>to)return notify('periodMessage','تاريخ «إلى» يجب ألا يسبق تاريخ «من».',true);
+ if(state.unavailable.some(p=>p.employeeId===employeeId&&p.from<=to&&from<=p.to))return notify('periodMessage','توجد فترة «غير متواجد» متداخلة لهذا الموظف.',true);
+ state.unavailable.push({id:String(Date.now())+'-'+Math.random().toString(36).slice(2,9),employeeId,from,to});
+ markDirty();render();notify('periodMessage','أُضيفت الفترة إلى المسودة. اضغط «حفظ المسودة» لحفظها على جهازك.',false);
+});
+$('periods').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-action="remove-period"]');if(!b)return;
+ state.unavailable=state.unavailable.filter(x=>x.id!==b.dataset.id);markDirty();render();
+ notify('periodMessage','حُذفت الفترة من المسودة.',false);
+});
+$('employees').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-action]');if(!b)return;
+ const i=state.employees.findIndex(p=>p.id===b.dataset.id);if(i===-1)return;
+ const action=b.dataset.action,person=state.employees[i];
+ if(action==='up'&&i>0)[state.employees[i-1],state.employees[i]]=[state.employees[i],state.employees[i-1]];
+ else if(action==='down'&&i<state.employees.length-1)[state.employees[i+1],state.employees[i]]=[state.employees[i],state.employees[i+1]];
+ else if(action==='edit'){
+  const name=prompt('اسم الموظف:',person.name);
+  if(name===null)return;
+  const phone=prompt('رقم الهاتف (8 أرقام):',person.phone);
+  if(phone===null)return;
+  const clean=name.trim();
+  if(!clean||clean.length>90||!/^\d{8}$/.test(phone)||state.employees.some(p=>p.id!==person.id&&(p.phone===phone||p.name===clean))){notify('employeeMessage','الاسم أو الرقم غير صحيح أو مكرر.',true);return;}
+  person.name=clean;person.phone=phone;
+ }else if(action==='delete'){
+  if(state.employees.length===1){notify('employeeMessage','يجب وجود موظف واحد على الأقل.',true);return;}
+  if(state.unavailable.some(x=>x.employeeId===person.id)){notify('employeeMessage','احذف فترات «غير متواجد» الخاصة بالموظف أولاً.',true);return;}
+  if(!confirm('حذف الموظف '+person.name+' من المسودة؟'))return;
+  state.employees.splice(i,1);
+ }else if(action!=='up'&&action!=='down')return;
+ markDirty();render();notify('employeeMessage','تم تعديل مسودة ترتيب الموظفين.',false);
+});
+$('employeeForm').addEventListener('submit',e=>{
+ e.preventDefault();const name=$('employeeName').value.trim(),phone=$('employeePhone').value.trim();
+ if(!name||name.length>90||!/^\d{8}$/.test(phone)||state.employees.some(p=>p.name===name||p.phone===phone)){notify('employeeMessage','أدخل اسماً غير مكرر ورقم هاتف من 8 أرقام وغير مستخدم.',true);return;}
+ if(state.employees.length>=100){notify('employeeMessage','الحد الأقصى 100 موظف.',true);return;}
+ state.employees.push({id:'n'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name,phone});
+ $('employeeName').value='';$('employeePhone').value='';
+ markDirty();render();notify('employeeMessage','تمت إضافة الموظف إلى المسودة.',false);
+});
+$('previewDate').addEventListener('change',renderPreview);
+$('previewToday').addEventListener('click',()=>{$('previewDate').value=today();renderPreview();});
+$('save').addEventListener('click',()=>{
+ try{if(!validate(state))throw Error('Invalid draft');localStorage.setItem(KEY,JSON.stringify(state));dirty=false;notify('saveMessage','تم حفظ المسودة على هذا الجهاز فقط. لم يتغير الكشف المنشور.',false);}
+ catch(_){notify('saveMessage','تعذر حفظ المسودة على هذا الجهاز.',true);}
+});
+$('export').addEventListener('click',()=>{
+ if(!validate(state))return notify('saveMessage','المسودة غير صالحة للتصدير.',true);
+ const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='istidaa-control-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),2000);
+ notify('saveMessage','تم تجهيز ملف الإعدادات. يمكن إرساله لمراجعة التعديلات ونشرها.',false);
+});
+$('reset').addEventListener('click',()=>{
+ if(!confirm('استعادة الموظفين الستة وحذف فترات «غير متواجد» من المسودة؟'))return;
+ state=initial();markDirty();render();notify('saveMessage','استعدت البيانات الأصلية في المسودة. احفظها إن أردت الاحتفاظ بهذا التغيير.',false);
+});
+$('previewDate').value=today();
+render();
+window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});
+})();
+</script>
+</body></html>
