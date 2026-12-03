@@ -144,6 +144,10 @@
   .person{text-align:right;padding-right:8px;font-weight:750;color:var(--black);line-height:1.35}
   .wheel-item.active .person{color:var(--ad3am);font-weight:850}
   .selection .focus-name{white-space:normal}
+  /* Always show the staff name as the first visible column. */
+  .wheel-item .cell.person{display:block;visibility:visible;opacity:1;color:var(--black);white-space:normal;overflow-wrap:break-word;line-height:1.3}
+  .wheel-item.active .cell.person{color:var(--ad3am)}
+
   @media(max-width:530px){
     .labels,.wheel-item{grid-template-columns:minmax(0,41fr) minmax(0,16fr) minmax(0,20fr) minmax(0,23fr)}
     .person{font-size:12.5px;padding-right:4px;line-height:1.3}
