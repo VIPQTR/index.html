@@ -228,33 +228,98 @@
  (()=>{
    'use strict';
    const wheel=document.getElementById('wheel');
-   const rows=Array.from(wheel.querySelectorAll('.wheel-item'));
-   const now=new Date();
-   const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-   const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
-   const todayIso=iso(today);
-   const dateDelta=day=>{
-      const parts=day.split('-').map(Number);
-      return Math.round((Date.UTC(parts[0],parts[1]-1,parts[2])-Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()))/86400000);
-   };
+   // Read the six-person sequence from the original approved roster.
+   // The same six employees recur in exactly the same order, one per calendar day.
+   const originals=Array.from(wheel.querySelectorAll('.wheel-item'));
+   const staff=originals.slice(0,6).map(row=>({
+     name:row.querySelector('.person').textContent.trim(),
+     phone:row.querySelector('.phone-button').dataset.phone,
+     template:row
+   }));
+   if(staff.length!==6 || new Set(staff.map(p=>p.name)).size!==6 ||
+     staff.some(p=>!/^\d{8}$/.test(p.phone)))return;
+
+   const DAY=86400000;
+   const baseUtc=Date.UTC(2026,10,12);
+   const week=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+   const isoUTC=d=>[d.getUTCFullYear(),String(d.getUTCMonth()+1).padStart(2,'0'),String(d.getUTCDate()).padStart(2,'0')].join('-');
+   const todayLocal=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate());};
+   let openedOn=todayLocal();
+   const todayOffset=Math.max(0,Math.round((openedOn-baseUtc)/DAY));
+   const dateDelta=day=>Math.round((Date.parse(day+'T00:00:00Z')-openedOn)/DAY);
    const labelDelta=n=>n===0?'اليوم':n===-1?'أمس':n===1?'غداً':n===-2?'قبل يومين':n===2?'بعد غد':n<0?'سابق':'قادم';
-   const initialIndex=(()=>{
-     const exact=rows.findIndex(r=>r.dataset.date===todayIso);
-     if(exact!==-1)return exact;
-     const upcoming=rows.findIndex(r=>r.dataset.date>todayIso);
-     return upcoming!==-1?upcoming:rows.length-1;
-   })();
    const returnBtn=document.getElementById('goToday');
-   if(!rows.some(r=>r.dataset.date===todayIso))returnBtn.textContent=rows[0].dataset.date>todayIso?'بداية الكشف':'نهاية الكشف';
-   let activeIndex=-1;
+   returnBtn.textContent=openedOn<baseUtc?'بداية الكشف':'العودة إلى اليوم';
+
+   let rows=[],rangeStart=0,rangeEnd=-1,activeIndex=-1,ticking=false,restoringSnap=false;
+   function makeRow(offset){
+     const entry=staff[offset%staff.length];
+     const d=new Date(baseUtc+offset*DAY);
+     const date=isoUTC(d),weekday=week[d.getUTCDay()];
+     const row=entry.template.cloneNode(true);
+     row.dataset.index=String(offset);
+     row.dataset.date=date;
+     row.setAttribute('aria-label',weekday+' '+date.replaceAll('-','/')+'، '+entry.name);
+     row.classList.remove('active','near');
+     row.removeAttribute('aria-current');
+     row.querySelector('.person').textContent=entry.name;
+     row.querySelector('.weekday').textContent=weekday;
+     row.querySelector('.date').textContent=date.replaceAll('-','/');
+     const phone=row.querySelector('.phone-button');
+     phone.dataset.name=entry.name;phone.dataset.phone=entry.phone;
+     phone.setAttribute('aria-label','خيارات الاتصال بـ '+entry.name+' على الرقم '+entry.phone);
+     phone.querySelector('b').textContent=entry.phone;
+     return row;
+   }
+   function makeRows(from,to){
+     const fragment=document.createDocumentFragment();
+     const added=[];
+     for(let day=from;day<=to;day++){
+       const row=makeRow(day);
+       added.push(row);fragment.appendChild(row);
+     }
+     return {fragment,added};
+   }
+   // A rolling date window avoids loading years of rows on iPhones.
+   function resetWindow(offset){
+     rangeStart=Math.max(0,offset-75);
+     rangeEnd=Math.max(offset+90,rangeStart+150);
+     const data=makeRows(rangeStart,rangeEnd);
+     wheel.replaceChildren(data.fragment);
+     rows=data.added;activeIndex=-1;
+   }
+   function addAfter(){
+     const data=makeRows(rangeEnd+1,rangeEnd+60);
+     wheel.appendChild(data.fragment);
+     rows.push(...data.added);
+     rangeEnd+=60;
+   }
+   function addBefore(){
+     if(rangeStart===0)return 0;
+     const count=Math.min(60,rangeStart);
+     const data=makeRows(rangeStart-count,rangeStart-1);
+     const previousSnap=wheel.style.scrollSnapType;
+     wheel.style.scrollSnapType='none';
+     wheel.prepend(data.fragment);
+     rows.unshift(...data.added);
+     rangeStart-=count;
+     activeIndex+=count;
+     wheel.scrollTop+=count*rows[0].offsetHeight;
+     if(!restoringSnap){
+       restoringSnap=true;
+       requestAnimationFrame(()=>{wheel.style.scrollSnapType=previousSnap;restoringSnap=false;});
+     }
+     return count;
+   }
    function showSelection(index){
-     if(index===activeIndex)return;
+     if(index===activeIndex || !rows[index])return;
      activeIndex=index;
      const selected=rows[index];
-     rows.forEach((r,i)=>{
-       r.classList.toggle('active',i===index);
-       r.classList.toggle('near',Math.abs(i-index)===1);
-       if(i===index)r.setAttribute('aria-current','true');else r.removeAttribute('aria-current');
+     rows.forEach((row,i)=>{
+       row.classList.toggle('active',i===index);
+       row.classList.toggle('near',Math.abs(i-index)===1);
+       if(i===index)row.setAttribute('aria-current','true');
+       else row.removeAttribute('aria-current');
      });
      const delta=dateDelta(selected.dataset.date);
      document.getElementById('selectionName').textContent=selected.querySelector('.person').textContent;
@@ -266,25 +331,34 @@
    function closest(){
      const center=wheel.getBoundingClientRect().top+wheel.clientHeight/2;
      let best=0,dist=Infinity;
-     rows.forEach((r,i)=>{
-        const box=r.getBoundingClientRect();
-        const d=Math.abs((box.top+box.bottom)/2-center);
-        if(d<dist){dist=d;best=i;}
+     rows.forEach((row,i)=>{
+       const rect=row.getBoundingClientRect();
+       const distance=Math.abs((rect.top+rect.bottom)/2-center);
+       if(distance<dist){dist=distance;best=i;}
      });
+     if(best>=rows.length-16)addAfter();
+     else if(best<16 && rangeStart>0)best+=addBefore();
      showSelection(best);
    }
    function jump(index,behavior='smooth'){
      index=Math.max(0,Math.min(rows.length-1,index));
-     const r=rows[index];
-     const y=r.offsetTop+(r.offsetHeight-wheel.clientHeight)/2;
+     const row=rows[index];
+     if(!row)return;
+     const y=row.offsetTop+(row.offsetHeight-wheel.clientHeight)/2;
      wheel.scrollTo({top:y,behavior});
      showSelection(index);
    }
-   rows.forEach((r,i)=>r.addEventListener('click',ev=>{
-      if(ev.target.closest('.phone-button'))return;
-      jump(i);
-   }));
-   let ticking=false;
+   function jumpToday(){
+     const offset=Math.max(0,Math.round((todayLocal()-baseUtc)/DAY));
+     if(offset<rangeStart || offset>rangeEnd)resetWindow(offset);
+     jump(offset-rangeStart,'instant');
+   }
+   wheel.addEventListener('click',event=>{
+     const button=event.target.closest('.phone-button');
+     if(button){openContact(button);return;}
+     const row=event.target.closest('.wheel-item');
+     if(row)jump(rows.indexOf(row));
+   });
    wheel.addEventListener('scroll',()=>{
      if(ticking)return;
      ticking=true;
@@ -294,32 +368,37 @@
      if(event.target.closest('button'))return;
      if(['ArrowDown','ArrowUp','Home','End'].includes(event.key)){
        event.preventDefault();
-       const idx=event.key==='Home'?0:event.key==='End'?rows.length-1:activeIndex+(event.key==='ArrowDown'?1:-1);
-       jump(idx);
+       const index=event.key==='Home'?0:event.key==='End'?rows.length-1:activeIndex+(event.key==='ArrowDown'?1:-1);
+       jump(index);
      }
    });
-   returnBtn.addEventListener('click',()=>jump(initialIndex));
-   requestAnimationFrame(()=>jump(initialIndex,'instant'));
-   window.addEventListener('resize',()=>jump(activeIndex<0?initialIndex:activeIndex,'instant'));
+   returnBtn.addEventListener('click',jumpToday);
+   resetWindow(todayOffset);
+   requestAnimationFrame(jumpToday);
+   window.addEventListener('resize',()=>jump(activeIndex<0?Math.max(0,todayOffset-rangeStart):activeIndex,'instant'));
+   // The app may remain open in the iOS home-screen web app past midnight.
+   function checkNewDay(){if(todayLocal()!==openedOn)location.reload();}
+   window.addEventListener('pageshow',checkNewDay);
+   document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNewDay();});
 
-   // Contact options: all source numbers are 8-digit mobile numbers in Qatar.
    const modal=document.getElementById('contactModal');
    let trigger=null;
-   function close(){modal.hidden=true;if(trigger)trigger.focus();}
-   document.querySelectorAll('.phone-button').forEach(btn=>btn.addEventListener('click',()=>{
-      trigger=btn;
-      document.getElementById('contactTitle').textContent=btn.dataset.name;
-      document.getElementById('contactNumber').textContent=btn.dataset.phone;
-      document.getElementById('callLink').href='tel:+974'+btn.dataset.phone;
-      document.getElementById('waLink').href='https://wa.me/974'+btn.dataset.phone;
-      modal.hidden=false;
-      document.getElementById('cancel').focus();
-   }));
+   function close(){modal.hidden=true;if(trigger && trigger.isConnected)trigger.focus();}
+   function openContact(button){
+     trigger=button;
+     document.getElementById('contactTitle').textContent=button.dataset.name;
+     document.getElementById('contactNumber').textContent=button.dataset.phone;
+     document.getElementById('callLink').href='tel:+974'+button.dataset.phone;
+     document.getElementById('waLink').href='https://wa.me/974'+button.dataset.phone;
+     modal.hidden=false;
+     document.getElementById('cancel').focus();
+   }
    document.getElementById('cancel').addEventListener('click',close);
-   modal.addEventListener('click',e=>{if(e.target===modal)close()});
-   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close()});
-   for(const id of ['callLink','waLink'])document.getElementById(id).addEventListener('click',()=>modal.hidden=true);
+   modal.addEventListener('click',event=>{if(event.target===modal)close();});
+   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!modal.hidden)close();});
+   for(const id of ['callLink','waLink'])
+     document.getElementById(id).addEventListener('click',()=>{modal.hidden=true;});
  })();
- </script>
+</script>
 </body>
 </html>
