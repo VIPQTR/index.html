@@ -233,6 +233,7 @@
    </div>
   </section>
   <p class="foot">اضغط على أي رقم لإظهار خيارات الاتصال أو واتساب.</p>
+  <p class="foot" id="liveStatus" role="status">عرض الكشف الافتراضي — لم يتم تفعيل المزامنة المباشرة بعد.</p>
  </main>
  <div class="modal" id="contactModal" hidden>
   <section class="panel" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
@@ -242,6 +243,8 @@
    <button class="cancel" id="cancel" type="button">إلغاء</button>
   </section>
  </div>
+ <script src="./roster-core.js"></script>
+ <script src="./firebase-config.js"></script>
  <script>
  (()=>{
    'use strict';
@@ -270,12 +273,14 @@
    returnBtn.textContent=openedOn<baseUtc?'بداية الكشف':'العودة إلى اليوم';
 
    const BATCH_SIZE=9;
+   let livePlan=null;
    let rows=[],rangeStart=0,rangeEnd=-1,activeIndex=-1,ticking=false;
    function makeRow(offset){
-     const entry=staff[offset%staff.length];
      const d=new Date(baseUtc+offset*DAY);
      const date=isoUTC(d),weekday=week[d.getUTCDay()];
-     const row=entry.template.cloneNode(true);
+     const assigned=livePlan?window.IstidaaSchedule.personForDate(livePlan,date):staff[offset%staff.length];
+     const entry=assigned||{name:'لم يُحدّد موظف متواجد',phone:''};
+     const row=originals[0].cloneNode(true);
      row.dataset.index=String(offset);
      row.dataset.date=date;
      row.setAttribute('aria-label',weekday+' '+date.replaceAll('-','/')+'، '+entry.name);
@@ -287,7 +292,9 @@
      const phone=row.querySelector('.phone-button');
      phone.dataset.name=entry.name;
      phone.dataset.phone=entry.phone;
-     phone.setAttribute('aria-label','خيارات الاتصال بـ '+entry.name+' على الرقم '+entry.phone);
+     phone.disabled=!assigned;
+     phone.hidden=!assigned;
+     phone.setAttribute('aria-label',assigned?'خيارات الاتصال بـ '+entry.name+' على الرقم '+entry.phone:'لا يوجد موظف متواجد في هذا اليوم');
      phone.querySelector('b').textContent=entry.phone;
      return row;
    }
@@ -341,6 +348,20 @@
      if(button)openContact(button);
    });
    returnBtn.addEventListener('click',highlightToday);
+   window.addEventListener('istidaa:roster',event=>{
+     const next=event.detail;
+     if(!window.IstidaaSchedule.validPlan(next)){
+       document.getElementById('liveStatus').textContent='وصلت بيانات غير صالحة؛ يُعرض الكشف الافتراضي.';
+       return;
+     }
+     livePlan=next;
+     resetWindow(todayOffset);
+     highlightToday();
+     document.getElementById('liveStatus').textContent='الكشف متصل بالتحديثات المباشرة.';
+   });
+   window.addEventListener('istidaa:status',event=>{
+     document.getElementById('liveStatus').textContent=event.detail;
+   });
    resetWindow(todayOffset);
    highlightToday();
    // The app may remain open in the iOS home-screen web app past midnight.
@@ -368,6 +389,24 @@
    for(const id of ['callLink','waLink'])
      document.getElementById(id).addEventListener('click',()=>{modal.hidden=true;});
  })();
+</script>
+
+<script type="module">
+const config=window.ISTIDAA_FIREBASE_CONFIG;
+const status=message=>window.dispatchEvent(new CustomEvent('istidaa:status',{detail:message}));
+if(config?.apiKey&&config?.authDomain&&config?.projectId&&config?.appId){
+  try{
+    const [{initializeApp},{getFirestore,doc,onSnapshot}]=await Promise.all([
+      import('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js')
+    ]);
+    const db=getFirestore(initializeApp(config,'istidaa-public'));
+    onSnapshot(doc(db,'istidaa_public','roster'),snap=>{
+      if(!snap.exists()){status('قاعدة البيانات متصلة، لكن الكشف لم يُنشر من صفحة التحكم بعد.');return;}
+      window.dispatchEvent(new CustomEvent('istidaa:roster',{detail:snap.data()}));
+    },()=>status('تعذر جلب التحديث المباشر؛ يُعرض آخر كشف محمّل أو الجدول الافتراضي.'));
+  }catch(_){status('تعذر الاتصال بـ Firebase؛ يُعرض الكشف الافتراضي.');}
+}
 </script>
 </body>
 </html>
