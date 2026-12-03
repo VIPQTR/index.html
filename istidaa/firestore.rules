@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+   // Replace ONLY this placeholder with the Firebase Auth UID of the authorized administrator.
+   // It deliberately fails closed before setup.
+   function isAdmin() {
+     return request.auth != null &&
+       request.auth.uid == 'REPLACE_WITH_ADMIN_AUTH_UID';
+   }
+
+   match /istidaa_public/{docId} {
+     // Only the published roster is readable by everyone.
+     allow get: if docId == 'roster';
+     allow list: if false;
+     allow create, update: if docId == 'roster' && isAdmin()
+       && request.resource.data.keys().hasAll(['version', 'baseDate', 'employees', 'blocks'])
+       && request.resource.data.version == 1
+       && request.resource.data.baseDate == '2026-12-03';
+     allow delete: if false;
+   }
+   match /istidaa_admin/{docId} {
+     // Unavailability periods are private to the administrator.
+     allow get: if docId == 'roster' && isAdmin();
+     allow list: if false;
+     allow create, update: if docId == 'roster' && isAdmin()
+       && request.resource.data.keys().hasAll(['version', 'unavailable'])
+       && request.resource.data.version == 1;
+     allow delete: if false;
+   }
+   // Add any other existing Firestore collections' rules before deployment
+   // if reusing a Firebase project; this full file denies all other paths.
+ }
+}
