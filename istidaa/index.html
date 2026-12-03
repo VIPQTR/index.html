@@ -251,7 +251,8 @@
    const returnBtn=document.getElementById('goToday');
    returnBtn.textContent=openedOn<baseUtc?'بداية الكشف':'العودة إلى اليوم';
 
-   let rows=[],rangeStart=0,rangeEnd=-1,activeIndex=-1,ticking=false,restoringSnap=false;
+   const BATCH_SIZE=9;
+   let rows=[],rangeStart=0,rangeEnd=-1,activeIndex=-1,ticking=false;
    function makeRow(offset){
      const entry=staff[offset%staff.length];
      const d=new Date(baseUtc+offset*DAY);
@@ -280,36 +281,17 @@
      }
      return {fragment,added};
    }
-   // A rolling date window avoids loading years of rows on iPhones.
+   // Exactly nine consecutive duty dates are shown per roster. A new set of
+   // nine starts automatically every nine days; the six-person rotation
+   // continues from its previous position rather than unfairly restarting.
    function resetWindow(offset){
-     rangeStart=Math.max(0,offset-75);
-     rangeEnd=Math.max(offset+90,rangeStart+150);
+     const batchIndex=Math.floor(Math.max(0,offset)/BATCH_SIZE);
+     rangeStart=batchIndex*BATCH_SIZE;
+     rangeEnd=rangeStart+BATCH_SIZE-1;
      const data=makeRows(rangeStart,rangeEnd);
      wheel.replaceChildren(data.fragment);
-     rows=data.added;activeIndex=-1;
-   }
-   function addAfter(){
-     const data=makeRows(rangeEnd+1,rangeEnd+60);
-     wheel.appendChild(data.fragment);
-     rows.push(...data.added);
-     rangeEnd+=60;
-   }
-   function addBefore(){
-     if(rangeStart===0)return 0;
-     const count=Math.min(60,rangeStart);
-     const data=makeRows(rangeStart-count,rangeStart-1);
-     const previousSnap=wheel.style.scrollSnapType;
-     wheel.style.scrollSnapType='none';
-     wheel.prepend(data.fragment);
-     rows.unshift(...data.added);
-     rangeStart-=count;
-     activeIndex+=count;
-     wheel.scrollTop+=count*rows[0].offsetHeight;
-     if(!restoringSnap){
-       restoringSnap=true;
-       requestAnimationFrame(()=>{wheel.style.scrollSnapType=previousSnap;restoringSnap=false;});
-     }
-     return count;
+     rows=data.added;
+     activeIndex=-1;
    }
    function showSelection(index){
      if(index===activeIndex || !rows[index])return;
@@ -336,8 +318,6 @@
        const distance=Math.abs((rect.top+rect.bottom)/2-center);
        if(distance<dist){dist=distance;best=i;}
      });
-     if(best>=rows.length-16)addAfter();
-     else if(best<16 && rangeStart>0)best+=addBefore();
      showSelection(best);
    }
    function jump(index,behavior='smooth'){
@@ -380,6 +360,8 @@
    function checkNewDay(){if(todayLocal()!==openedOn)location.reload();}
    window.addEventListener('pageshow',checkNewDay);
    document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNewDay();});
+   window.addEventListener('focus',checkNewDay);
+   setInterval(checkNewDay,60000);
 
    const modal=document.getElementById('contactModal');
    let trigger=null;
