@@ -60,7 +60,7 @@
   .labels span{font-size:13px;font-weight:800;text-align:center;padding:9px 2px}
   .labels span:first-child{text-align:right;padding-right:10px}
   .wheel-shell{--item-h:68px;--wheel-h:clamp(380px,calc(100dvh - 280px),620px);height:var(--wheel-h);position:relative;overflow:hidden;background:#fff}
-  .wheel{height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:y mandatory;scroll-padding-block:calc((var(--wheel-h) - var(--item-h))/2);scrollbar-width:none;touch-action:pan-y;padding-block:calc((var(--wheel-h) - var(--item-h))/2);position:relative;outline:none}
+  .wheel{height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:none;-webkit-overflow-scrolling:touch;scroll-snap-type:none;scroll-padding-block:0;scrollbar-width:none;touch-action:pan-y;padding-block:0;position:relative;outline:none}
   .wheel::-webkit-scrollbar{display:none}
   .wheel-item{height:var(--item-h);width:100%;display:grid;grid-template-columns:minmax(0,39fr) minmax(0,19fr) minmax(0,19fr) minmax(0,23fr);align-items:center;padding:0 8px;scroll-snap-align:center;scroll-snap-stop:normal;border-bottom:1px solid #a2947548;opacity:.80;transform:scale(.98);transition:opacity .13s linear,transform .13s ease-out,background .13s linear;cursor:pointer;position:relative}
   .wheel-item.near{opacity:.94;transform:scale(.995)}
