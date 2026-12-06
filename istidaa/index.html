@@ -185,7 +185,7 @@
     <button type="button" class="roster-tab" id="tabShoot" role="tab" aria-selected="false" aria-controls="shootPanel">كشف الرماية</button>
   </nav>
   <div id="recallPanel" role="tabpanel" aria-labelledby="tabRecall">
-  <div class="guide"><button class="return" id="goToday" type="button">العودة إلى اليوم</button></div>
+
   <section class="board" aria-label="جدول الاستدعاء المتحرك">
    <div class="labels" aria-hidden="true"><span>الاسم</span><span>اليوم</span><span>التاريخ</span><span>رقم الهاتف</span></div>
    <div class="wheel-shell">
@@ -337,8 +337,6 @@
    const todayOffset=Math.max(0,Math.round((openedOn-baseUtc)/DAY));
    const dateDelta=day=>Math.round((Date.parse(day+'T00:00:00Z')-openedOn)/DAY);
    const labelDelta=n=>n===0?'اليوم':n===-1?'أمس':n===1?'غداً':n===-2?'قبل يومين':n===2?'بعد غد':n<0?'سابق':'قادم';
-   const returnBtn=document.getElementById('goToday');
-   returnBtn.textContent=openedOn<baseUtc?'بداية الكشف':'العودة إلى اليوم';
 
    const BATCH_SIZE=9;
    let livePlan=null;
@@ -415,7 +413,6 @@
      const button=event.target.closest('.phone-button');
      if(button)openContact(button);
    });
-   returnBtn.addEventListener('click',highlightToday);
    window.addEventListener('istidaa:roster',event=>{
      const next=event.detail;
      if(!window.IstidaaSchedule.validPlan(next)){
