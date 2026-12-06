@@ -177,7 +177,7 @@
  </style>
 </head>
 <body>
- <header class="head"><div class="head-inner"><img class="logo" src="./icon.png" alt="" width="48" height="48"><div><h1>كشف الاستدعاء اليومي</h1></div></div></header>
+ <header class="head"><div class="head-inner"><img class="logo" src="./icon.png" alt="" width="48" height="48"><div><h1 id="rosterHeading">كشف الاستدعاء اليومي</h1></div></div></header>
  <main>
   <nav class="roster-tabs" role="tablist" aria-label="اختيار الكشف">
     <button type="button" class="roster-tab" id="tabRecall" role="tab" aria-selected="true" aria-controls="recallPanel">كشف الاستدعاء</button>
@@ -289,6 +289,9 @@
                shoot:document.getElementById('tabShoot')};
    function selectRoster(target){
      if(!panels[target])return;
+     const titles={recall:'كشف الاستدعاء اليومي',sms:'كشف رسائل SMS الأسبوعي',shoot:'كشف الرماية'};
+     document.getElementById('rosterHeading').textContent=titles[target];
+     document.title=titles[target];
      for(const [id,panel] of Object.entries(panels)){
        const active=id===target;
        panel.hidden=!active;
