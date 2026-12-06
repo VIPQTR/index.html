@@ -15,7 +15,7 @@ service cloud.firestore {
      allow create, update: if docId == 'roster' && isAdmin()
        && request.resource.data.keys().hasAll(['version', 'baseDate', 'employees', 'blocks'])
        && request.resource.data.version == 1
-       && request.resource.data.baseDate == '2026-12-03';
+       && request.resource.data.baseDate == '2026-11-30';
      allow delete: if false;
    }
    match /istidaa_admin/{docId} {
