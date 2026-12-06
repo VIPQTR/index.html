@@ -3,6 +3,34 @@
 <head>
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+ <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+ <meta http-equiv="Pragma" content="no-cache">
+ <meta http-equiv="Expires" content="0">
+ <script>
+ // Fetch a fresh SMS page whenever opened/reopened, including inside the
+ // recall page iframe. Prevent immediate loops after replacing the URL.
+ (() => {
+   'use strict';
+   const key='_sms_update';
+   const url=new URL(location.href);
+   const last=Number(url.searchParams.get(key)||0);
+   const refreshed=Number.isFinite(last)&&last>0&&Math.abs(Date.now()-last)<12000;
+   let wasHidden=false,redirecting=false;
+   function update(){
+     if(redirecting||!navigator.onLine||document.visibilityState==='hidden')return;
+     redirecting=true;
+     const fresh=new URL(location.href);
+     fresh.searchParams.set(key,String(Date.now()));
+     location.replace(fresh.href);
+   }
+   window.addEventListener('pageshow',()=>{if(!refreshed)update();});
+   document.addEventListener('visibilitychange',()=>{
+     if(document.visibilityState==='hidden')wasHidden=true;
+     else if(wasHidden){wasHidden=false;update();}
+   });
+ })();
+ </script>
  <script>if(new URLSearchParams(location.search).get('embedded')==='1')document.documentElement.classList.add('embedded');</script>
  <meta name="theme-color" content="#8A1538">
  <meta name="apple-mobile-web-app-capable" content="yes">
