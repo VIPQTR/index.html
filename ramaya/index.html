@@ -44,13 +44,6 @@ main{max-width:850px;margin:auto;padding:14px 12px calc(22px + env(safe-area-ins
 .pair-box.single{display:flex;justify-content:center}
 .pair-box.single .pair-name{width:100%;text-align:center;font-size:15px}
 .current .pair-box{border-color:#bfae97;background:#fffaf0}
-.date-warning{color:#7c4d19;background:#fdf5e5;border:1px solid #e8d6af;border-radius:9px;padding:9px 10px;margin:0 12px 12px;font-size:12px;line-height:1.7}
-.summary{border-top:1px solid var(--border);padding:14px 13px;background:#f8f6f3;border-radius:0 0 11px 11px}
-.summary .summary-label{color:var(--maroon);font-size:12px;margin:0 0 7px}
-.summary h2{font-size:18px;line-height:1.5;margin:0 0 3px;color:#1a1a1a}
-.summary ul{margin:6px 18px 0 0;padding:0;font-size:14px;line-height:1.9;font-weight:750}
-.summary p{font-size:13px;margin:6px 0 0;line-height:1.8}
-.note{margin:12px 6px 0;color:#67615d;font-size:12px;line-height:1.85;text-align:center}
 .home-link{display:inline-flex;align-items:center;color:var(--maroon);font-size:13px;text-decoration:none;font-weight:750;margin:0 4px 13px}
 .embedded header,.embedded .home-link{display:none}
 .embedded main{padding:5px 4px 13px}
@@ -128,79 +121,58 @@ main{max-width:850px;margin:auto;padding:14px 12px calc(22px + env(safe-area-ins
       <div class="day-info"><span class="participants">مشارك واحد</span><span class="today-flag" hidden>موعد اليوم</span></div>
     </div>
     <div class="pair-list"><div class="pair-box single" role="group" aria-label="الدانة محمد الدوسري"><span class="pair-name">الدانة محمد الدوسري</span></div></div>
-    <p class="date-warning">تنبيه: التاريخ 12/14/2026 يوافق الاثنين، بينما ورد في القائمة «الثلاثاء». تم إبقاء التاريخ كما أُرسل.</p>
   </section>
  </div>
- <div class="summary" aria-live="polite">
-   <p class="summary-label" id="summaryLabel">تكليف اليوم</p>
-   <h2 id="summaryDay">—</h2>
-   <div id="summaryPeople"></div>
- </div>
+
 </div>
-<p class="note">يُظلّل يوم الرماية الحالي تلقائياً إذا كان مدرجاً في الكشف. الأيام الأخرى لا يُفترض أن لها تكليفاً.</p>
+
 </main>
 <script>
 (()=>{
 'use strict';
 const rows=Array.from(document.querySelectorAll('.shoot-card'));
 const scroll=document.getElementById('shootScroll');
-const formatDate=s=>{const [y,m,d]=s.split('-');return m+'/'+d+'/'+y;};
-const dateToday=()=>{
- const d=new Date();
- return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
-};
-let marked=null;
+const qatarCalendar=new Intl.DateTimeFormat('en-US',{
+  timeZone:'Asia/Qatar',year:'numeric',month:'2-digit',day:'2-digit'
+});
+// Use Qatar calendar dates, not an arbitrary viewer/device timezone.
+function dateToday(){
+  const parts=Object.fromEntries(qatarCalendar.formatToParts(new Date()).map(x=>[x.type,x.value]));
+  return parts.year+'-'+parts.month+'-'+parts.day;
+}
+let marked=null,lastDate='';
 function update(){
- const today=dateToday(),current=rows.find(x=>x.dataset.date===today);
- for(const row of rows){
-   const active=row===current;
-   row.classList.toggle('current',active);
-   row.querySelector('.today-flag').hidden=!active;
-   if(active)row.setAttribute('aria-current','date');
-   else row.removeAttribute('aria-current');
- }
- const label=document.getElementById('summaryLabel');
- const title=document.getElementById('summaryDay');
- const people=document.getElementById('summaryPeople');
- people.replaceChildren();
- if(current){
-   label.textContent='المكلفون بالرماية اليوم';
-   title.textContent=current.querySelector('.day-name').textContent+' '+formatDate(today);
-   const names=current.querySelectorAll('.pair-name'),ul=document.createElement('ul');
-   for(const p of names){
-     const li=document.createElement('li');
-     li.textContent=p.textContent;
-     ul.appendChild(li);
-   }
-   people.appendChild(ul);
- }else{
-   label.textContent='تكليف الرماية اليوم';
-   title.textContent='لا توجد أسماء مجدولة لهذا اليوم';
-   const upcoming=rows.find(x=>x.dataset.date>today);
-   const message=document.createElement('p');
-   message.textContent=upcoming?'أقرب موعد مسجل: '+upcoming.querySelector('.day-name').textContent+' '+formatDate(upcoming.dataset.date):'لا توجد مواعيد أخرى مسجلة ضمن هذا الكشف.';
-   people.appendChild(message);
- }
- if(current!==marked){
-   marked=current;
-   // Scroll only on initial display or when the day changes.
-   // With no artificial scroll padding, the first/last dates cannot create gaps.
-   if(current)requestAnimationFrame(()=>scrollToDay(current));
- }
+  const today=dateToday();
+  if(today===lastDate)return;
+  lastDate=today;
+  const current=rows.find(row=>row.dataset.date===today)||null;
+  for(const row of rows){
+    const active=row===current;
+    row.classList.toggle('current',active);
+    row.querySelector('.today-flag').hidden=!active;
+    if(active)row.setAttribute('aria-current','date');
+    else row.removeAttribute('aria-current');
+  }
+  if(marked!==current){
+    marked=current;
+    if(current)requestAnimationFrame(()=>scrollToDay(current));
+  }
 }
 function scrollToDay(card){
- const top=card.offsetTop-scroll.offsetTop;
- const room=scroll.clientHeight-card.offsetHeight;
- const desired=top-(room>0?Math.min(45,room/2):0);
- const max=Math.max(0,scroll.scrollHeight-scroll.clientHeight);
- scroll.scrollTop=Math.max(0,Math.min(desired,max));
+  // Scroll only enough to reveal this actual date without artificial blank
+  // padding at the start/end of the list.
+  const top=card.offsetTop-scroll.offsetTop;
+  const room=scroll.clientHeight-card.offsetHeight;
+  const desired=top-(room>0?Math.min(45,room/2):0);
+  const max=Math.max(0,scroll.scrollHeight-scroll.clientHeight);
+  scroll.scrollTop=Math.max(0,Math.min(desired,max));
 }
 update();
-setInterval(()=>{
- const live=document.querySelector('.shoot-card.current');
- if(live?.dataset.date!==dateToday() || (!live && rows.some(x=>x.dataset.date===dateToday()))) update();
-},60000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)update();});
+setInterval(update,60000);
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden)update();
+});
+window.addEventListener('pageshow',update);
 })();
 </script>
 </body></html>
