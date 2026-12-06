@@ -252,7 +252,6 @@
    </div>
   </section>
   <p class="foot">اضغط على أي رقم لإظهار خيارات الاتصال أو واتساب.</p>
-  <p class="foot" id="liveStatus" role="status">عرض الكشف الافتراضي — لم يتم تفعيل المزامنة المباشرة بعد.</p>
   </div>
   <section id="smsPanel" role="tabpanel" aria-labelledby="tabSms" hidden>
     <div class="sms-container">
@@ -416,16 +415,16 @@
    window.addEventListener('istidaa:roster',event=>{
      const next=event.detail;
      if(!window.IstidaaSchedule.validPlan(next)){
-       document.getElementById('liveStatus').textContent='وصلت بيانات غير صالحة؛ يُعرض الكشف الافتراضي.';
+       /* Status label removed by request. */
        return;
      }
      livePlan=next;
      resetWindow(todayOffset);
      highlightToday();
-     document.getElementById('liveStatus').textContent='الكشف متصل بالتحديثات المباشرة.';
+     /* Status label removed by request. */
    });
    window.addEventListener('istidaa:status',event=>{
-     document.getElementById('liveStatus').textContent=event.detail;
+     /* Status label removed by request. */
    });
    resetWindow(todayOffset);
    highlightToday();
