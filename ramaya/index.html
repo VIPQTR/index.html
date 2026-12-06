@@ -46,7 +46,14 @@ main{max-width:850px;margin:auto;padding:14px 12px calc(22px + env(safe-area-ins
 .pair-plus{display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:900;color:var(--maroon);background:#efe7df}
 .pair-box.single{display:flex;justify-content:center}
 .pair-box.single .pair-name{width:100%;text-align:center;font-size:15px}
-.current .pair-box{border-color:#bfae97;background:#fffaf0}
+/* Gold highlighting follows the actual Qatar date in both rosters.
+   Make participants unmistakably visible, not just the outer date border. */
+.shoot-card.current .pair-list{background:#f4e8ce}
+.shoot-card.current .pair-box{border:2px solid var(--gold);background:#e6d3a8;box-shadow:0 2px 9px #8a153826}
+.shoot-card.current .pair-name{color:#63102e;font-weight:850}
+.shoot-card.current .pair-plus{background:#c8b17f;color:var(--maroon)}
+.shoot-card.current .day-head{border-bottom-color:#e7c675}
+
 .home-link{display:inline-flex;align-items:center;color:var(--maroon);font-size:13px;text-decoration:none;font-weight:750;margin:0 4px 13px}
 .embedded header,.embedded .home-link{display:none}
 .embedded main{padding:5px 4px 13px}
