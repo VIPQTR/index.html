@@ -2,7 +2,7 @@
    Uses UTC date-only arithmetic so Qatar-local dates do not drift. */
 (()=>{
 'use strict';
-const BASE='2026-12-03',DAY=86400000;
+const BASE='2026-11-30',DAY=86400000;
 const asMs=s=>Date.parse(s+'T00:00:00Z');
 const asIso=ms=>new Date(ms).toISOString().slice(0,10);
 const validDay=s=>{if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const ms=asMs(s);return Number.isFinite(ms)&&asIso(ms)===s;};
