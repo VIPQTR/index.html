@@ -25,25 +25,26 @@ main{max-width:850px;margin:auto;padding:14px 12px calc(22px + env(safe-area-ins
 .intro strong{font-weight:800}
 .count{color:#514948;font-size:12px;white-space:nowrap}
 .sheet{border:1px solid var(--border);border-radius:17px;background:#fff;padding:10px;box-shadow:0 8px 24px #281a0a0c}
-.list-head{display:flex;align-items:center;justify-content:space-between;background:var(--maroon);color:#fff;padding:13px 13px;border-radius:12px 12px 0 0;font-weight:800;font-size:14px}
-.list-head small{font-size:11px;font-weight:600;color:#fffc}
-.shoot-scroll{height:clamp(370px,calc(100dvh - 308px),660px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#b1a58e transparent;scroll-padding:0}
-.shoot-card{border-bottom:1px solid #e5ddd5;padding:13px 12px 14px;background:white;scroll-margin:0}
-.shoot-card:last-child{border-bottom:0}
-.shoot-card.current{background:#a2947528;box-shadow:inset 4px 0 var(--gold),inset -4px 0 var(--gold);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
-.day-head{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.shoot-scroll{height:clamp(370px,calc(100dvh - 308px),660px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#b1a58e transparent;scroll-padding:0;display:flex;flex-direction:column;gap:12px}
+.shoot-card{border:1px solid #d5c7b9;border-radius:14px;background:#fff;overflow:hidden;flex:none;scroll-margin:0;box-shadow:0 3px 10px #33131209}
+.shoot-card.current{border:2px solid var(--gold);box-shadow:0 0 0 2px #a2947533,0 5px 16px #3313120d}
+.day-head{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--maroon);color:white;padding:13px 13px;border-bottom:2px solid var(--gold)}
 .date-bundle{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
-.day-name{color:var(--maroon);font-weight:800;font-size:15px}
-.numeric-date{font-size:17px;letter-spacing:.1px;white-space:nowrap}
-.year{color:var(--muted);font-size:12px}
+.day-name{color:white;font-weight:850;font-size:15px}
+.numeric-date{font-size:17px;letter-spacing:.1px;white-space:nowrap;color:white}
+.year{color:#fff9;font-size:12px}
 .day-info{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.participants{color:var(--muted);font-size:12px}
-.today-flag{padding:5px 7px;border-radius:8px;background:var(--maroon);color:white;font-size:11px;font-weight:800;white-space:nowrap}
+.participants{color:#fff;font-size:12px;font-weight:750;white-space:nowrap;background:#ffffff20;border:1px solid #ffffff35;border-radius:7px;padding:5px 7px}
+.today-flag{padding:5px 7px;border-radius:8px;background:var(--gold);color:#281a0a;font-size:11px;font-weight:800;white-space:nowrap}
 .today-flag[hidden]{display:none}
-.names{list-style:none;margin:11px 0 0;padding:0;display:grid;gap:7px}
-.names li{border:1px solid #e5ded6;border-radius:10px;padding:10px 12px;color:#1c1c1c;font-size:15px;line-height:1.55;font-weight:700}
-.current .names li{border-color:#cabaa8;background:#fffdf9}
-.date-warning{color:#7c4d19;background:#fdf5e5;border:1px solid #e8d6af;border-radius:9px;padding:9px 10px;margin:12px 0 0;font-size:12px;line-height:1.7}
+.pair-list{display:grid;gap:9px;padding:12px}
+.pair-box{border:1px solid #dbd0c2;border-radius:11px;background:#faf9f7;display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);align-items:stretch;min-height:56px;overflow:hidden}
+.pair-name{min-width:0;display:flex;justify-content:center;align-items:center;text-align:center;padding:11px 6px;font-size:14px;line-height:1.55;font-weight:750;overflow-wrap:break-word}
+.pair-plus{display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:900;color:var(--maroon);background:#efe7df}
+.pair-box.single{display:flex;justify-content:center}
+.pair-box.single .pair-name{width:100%;text-align:center;font-size:15px}
+.current .pair-box{border-color:#bfae97;background:#fffaf0}
+.date-warning{color:#7c4d19;background:#fdf5e5;border:1px solid #e8d6af;border-radius:9px;padding:9px 10px;margin:0 12px 12px;font-size:12px;line-height:1.7}
 .summary{border-top:1px solid var(--border);padding:14px 13px;background:#f8f6f3;border-radius:0 0 11px 11px}
 .summary .summary-label{color:var(--maroon);font-size:12px;margin:0 0 7px}
 .summary h2{font-size:18px;line-height:1.5;margin:0 0 3px;color:#1a1a1a}
@@ -54,7 +55,7 @@ main{max-width:850px;margin:auto;padding:14px 12px calc(22px + env(safe-area-ins
 .embedded header,.embedded .home-link{display:none}
 .embedded main{padding:5px 4px 13px}
 .embedded .shoot-scroll{height:clamp(375px,calc(100dvh - 305px),660px)}
-@media(max-width:530px){.shoot-card{padding:12px 9px}.names li{font-size:14px;padding:9px 10px}.day-name{font-size:14px}.numeric-date{font-size:16px}.shoot-scroll{height:clamp(400px,calc(100dvh - 300px),650px)}.embedded .shoot-scroll{height:clamp(405px,calc(100dvh - 280px),670px)}}
+@media(max-width:530px){.day-head{padding:11px 10px;gap:7px}.date-bundle{gap:6px}.day-name{font-size:14px}.numeric-date{font-size:16px}.participants{font-size:11px;padding:4px 6px}.pair-list{padding:9px;gap:8px}.pair-box{grid-template-columns:minmax(0,1fr) 23px minmax(0,1fr)}.pair-name{font-size:12.5px;padding:9px 4px}.pair-box.single .pair-name{font-size:14px}.shoot-scroll{height:clamp(400px,calc(100dvh - 300px),650px)}.embedded .shoot-scroll{height:clamp(405px,calc(100dvh - 280px),670px)}}
 @media(max-height:650px){.shoot-scroll,.embedded .shoot-scroll{height:390px}}
 </style>
 </head>
@@ -64,7 +65,6 @@ main{max-width:850px;margin:auto;padding:14px 12px calc(22px + env(safe-area-ins
 <a class="home-link" href="../istidaa/">العودة إلى الكشوف</a>
 <div class="intro"><strong>مواعيد الرماية والمشاركون</strong><span class="count">7 أيام · 15 اسماً</span></div>
 <div class="sheet">
- <div class="list-head"><span>التاريخ وأسماء المشاركين</span><small>ديسمبر 2026</small></div>
  <div class="shoot-scroll" id="shootScroll" tabindex="0" aria-label="التمرير بين أيام الرماية">
 
   <section class="shoot-card" data-date="2026-12-06" aria-label="الأحد 12/06/2026، 1 مشاركين">
@@ -72,7 +72,7 @@ main{max-width:850px;margin:auto;padding:14px 12px calc(22px + env(safe-area-ins
       <div class="date-bundle"><span class="day-name">الأحد</span><strong class="numeric-date" dir="ltr">12/06</strong><span class="year">2026</span></div>
       <div class="day-info"><span class="participants">مشارك واحد</span><span class="today-flag" hidden>موعد اليوم</span></div>
     </div>
-    <ol class="names"><li>حمد راشد المري</li></ol>
+    <div class="pair-list"><div class="pair-box single" role="group" aria-label="حمد راشد المري"><span class="pair-name">حمد راشد المري</span></div></div>
     
   </section>
 
@@ -81,12 +81,9 @@ main{max-width:850px;margin:auto;padding:14px 12px calc(22px + env(safe-area-ins
       <div class="date-bundle"><span class="day-name">الاثنين</span><strong class="numeric-date" dir="ltr">12/07</strong><span class="year">2026</span></div>
       <div class="day-info"><span class="participants">6 مشاركين</span><span class="today-flag" hidden>موعد اليوم</span></div>
     </div>
-    <ol class="names"><li>احمد علي العبدالله</li>
-<li>محمد يوسف الحر</li>
-<li>مبارك احمد الراشدي</li>
-<li>تميم محاضر اليافعي</li>
-<li>مبارك ناصر السليطي</li>
-<li>سعود فرحان العنزي</li></ol>
+    <div class="pair-list"><div class="pair-box" role="group" aria-label="احمد علي العبدالله مع محمد يوسف الحر"><span class="pair-name">احمد علي العبدالله</span><span class="pair-plus" aria-hidden="true">+</span><span class="pair-name">محمد يوسف الحر</span></div>
+      <div class="pair-box" role="group" aria-label="مبارك احمد الراشدي مع تميم محاضر اليافعي"><span class="pair-name">مبارك احمد الراشدي</span><span class="pair-plus" aria-hidden="true">+</span><span class="pair-name">تميم محاضر اليافعي</span></div>
+      <div class="pair-box" role="group" aria-label="مبارك ناصر السليطي مع سعود فرحان العنزي"><span class="pair-name">مبارك ناصر السليطي</span><span class="pair-plus" aria-hidden="true">+</span><span class="pair-name">سعود فرحان العنزي</span></div></div>
     
   </section>
 
@@ -95,7 +92,7 @@ main{max-width:850px;margin:auto;padding:14px 12px calc(22px + env(safe-area-ins
       <div class="date-bundle"><span class="day-name">الثلاثاء</span><strong class="numeric-date" dir="ltr">12/08</strong><span class="year">2026</span></div>
       <div class="day-info"><span class="participants">مشارك واحد</span><span class="today-flag" hidden>موعد اليوم</span></div>
     </div>
-    <ol class="names"><li>سعيد عبدالعزيز العيد</li></ol>
+    <div class="pair-list"><div class="pair-box single" role="group" aria-label="سعيد عبدالعزيز العيد"><span class="pair-name">سعيد عبدالعزيز العيد</span></div></div>
     
   </section>
 
@@ -104,9 +101,7 @@ main{max-width:850px;margin:auto;padding:14px 12px calc(22px + env(safe-area-ins
       <div class="date-bundle"><span class="day-name">الأربعاء</span><strong class="numeric-date" dir="ltr">12/09</strong><span class="year">2026</span></div>
       <div class="day-info"><span class="participants">مشاركان</span><span class="today-flag" hidden>موعد اليوم</span></div>
     </div>
-    <ol class="names"><li>ناصر فارس السميطي</li>
-<li>طلال حسن الحمادي</li></ol>
-    <p class="date-warning">تنبيه: التاريخ 12/09/2026 يوافق الأربعاء، بينما ورد في القائمة «الاربعاء». تم إبقاء التاريخ كما أُرسل.</p>
+    <div class="pair-list"><div class="pair-box" role="group" aria-label="ناصر فارس السميطي مع طلال حسن الحمادي"><span class="pair-name">ناصر فارس السميطي</span><span class="pair-plus" aria-hidden="true">+</span><span class="pair-name">طلال حسن الحمادي</span></div></div>
   </section>
 
   <section class="shoot-card" data-date="2026-12-10" aria-label="الخميس 12/10/2026، 2 مشاركين">
@@ -114,8 +109,7 @@ main{max-width:850px;margin:auto;padding:14px 12px calc(22px + env(safe-area-ins
       <div class="date-bundle"><span class="day-name">الخميس</span><strong class="numeric-date" dir="ltr">12/10</strong><span class="year">2026</span></div>
       <div class="day-info"><span class="participants">مشاركان</span><span class="today-flag" hidden>موعد اليوم</span></div>
     </div>
-    <ol class="names"><li>عبدالرحمن مبارك الدوسري</li>
-<li>راشد علي المري</li></ol>
+    <div class="pair-list"><div class="pair-box" role="group" aria-label="عبدالرحمن مبارك الدوسري مع راشد علي المري"><span class="pair-name">عبدالرحمن مبارك الدوسري</span><span class="pair-plus" aria-hidden="true">+</span><span class="pair-name">راشد علي المري</span></div></div>
     
   </section>
 
@@ -124,8 +118,7 @@ main{max-width:850px;margin:auto;padding:14px 12px calc(22px + env(safe-area-ins
       <div class="date-bundle"><span class="day-name">الأحد</span><strong class="numeric-date" dir="ltr">12/13</strong><span class="year">2026</span></div>
       <div class="day-info"><span class="participants">مشاركان</span><span class="today-flag" hidden>موعد اليوم</span></div>
     </div>
-    <ol class="names"><li>راشد محمد المهندي</li>
-<li>سعود محمد اللواء</li></ol>
+    <div class="pair-list"><div class="pair-box" role="group" aria-label="راشد محمد المهندي مع سعود محمد اللواء"><span class="pair-name">راشد محمد المهندي</span><span class="pair-plus" aria-hidden="true">+</span><span class="pair-name">سعود محمد اللواء</span></div></div>
     
   </section>
 
@@ -134,7 +127,7 @@ main{max-width:850px;margin:auto;padding:14px 12px calc(22px + env(safe-area-ins
       <div class="date-bundle"><span class="day-name">الاثنين</span><strong class="numeric-date" dir="ltr">12/14</strong><span class="year">2026</span></div>
       <div class="day-info"><span class="participants">مشارك واحد</span><span class="today-flag" hidden>موعد اليوم</span></div>
     </div>
-    <ol class="names"><li>الدانة محمد الدوسري</li></ol>
+    <div class="pair-list"><div class="pair-box single" role="group" aria-label="الدانة محمد الدوسري"><span class="pair-name">الدانة محمد الدوسري</span></div></div>
     <p class="date-warning">تنبيه: التاريخ 12/14/2026 يوافق الاثنين، بينما ورد في القائمة «الثلاثاء». تم إبقاء التاريخ كما أُرسل.</p>
   </section>
  </div>
@@ -173,7 +166,7 @@ function update(){
  if(current){
    label.textContent='المكلفون بالرماية اليوم';
    title.textContent=current.querySelector('.day-name').textContent+' '+formatDate(today);
-   const names=current.querySelectorAll('.names li'),ul=document.createElement('ul');
+   const names=current.querySelectorAll('.pair-name'),ul=document.createElement('ul');
    for(const p of names){
      const li=document.createElement('li');
      li.textContent=p.textContent;
