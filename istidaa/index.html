@@ -170,9 +170,6 @@
   .roster-tab[aria-selected="false"]:active{background:#a2947527}
   .sms-container{border:1px solid #a2947580;border-radius:16px;overflow:hidden;background:white}
   .sms-iframe{display:block;width:100%;height:clamp(590px,calc(100dvh - 140px),820px);border:0;background:white}
-  .shoot-placeholder{border:1px solid #a2947580;border-radius:16px;background:#fff;text-align:center;padding:38px 16px;color:var(--ad3am)}
-  .shoot-placeholder h2{font-size:19px;margin:0 0 9px}
-  .shoot-placeholder p{font-size:14px;line-height:1.8;color:#5a5150;margin:0}
   @media(max-width:390px){.roster-tab{font-size:11.5px;padding:10px 3px}}
  </style>
 </head>
@@ -259,9 +256,8 @@
     </div>
   </section>
   <section id="shootPanel" role="tabpanel" aria-labelledby="tabShoot" hidden>
-    <div class="shoot-placeholder">
-      <h2>كشف الرماية</h2>
-      <p>قيد التجهيز — ستضاف أسماء المشاركين وطريقة عرض الكشف بعد اعتماد البيانات.</p>
+    <div class="sms-container">
+      <iframe id="shootFrame" class="sms-iframe" title="كشف الرماية ومواعيد المشاركين" data-src="../ramaya/?embedded=1&amp;v=20261206-shoot-roster" loading="lazy"></iframe>
     </div>
   </section>
  </main>
@@ -297,9 +293,10 @@
        tabs[id].setAttribute('aria-selected',String(active));
        tabs[id].tabIndex=active?0:-1;
      }
-     // Defer loading the independent SMS roster until first selected.
-     if(target==='sms'){
-       const frame=document.getElementById('smsFrame');
+     // Keep each roster independent and load it only when selected.
+     const frameId={sms:'smsFrame',shoot:'shootFrame'}[target];
+     if(frameId){
+       const frame=document.getElementById(frameId);
        if(!frame.getAttribute('src'))frame.setAttribute('src',frame.dataset.src);
      }
    }
