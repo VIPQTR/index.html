@@ -16,6 +16,7 @@ if(new URLSearchParams(location.search).get('embedded')==='1'){
 :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;--maroon:#8A1538;--gold:#A29475;--muted:#736c69;--border:#d7cabc;color:#121212;background:white;-webkit-tap-highlight-color:transparent}
 *{box-sizing:border-box}
 body{margin:0;min-height:100dvh;background:white}
+.embedded body{min-height:0}
 header{background:var(--maroon);color:#fff;padding:calc(16px + env(safe-area-inset-top,0px)) 15px 16px}
 .head-inner{max-width:850px;margin:auto;display:flex;gap:12px;align-items:center}
 .logo{width:48px;height:48px;object-fit:cover;border-radius:11px;border:1px solid #ffffff66}
@@ -25,7 +26,7 @@ main{max-width:850px;margin:auto;padding:14px 12px calc(22px + env(safe-area-ins
 .intro strong{font-weight:800}
 .count{color:#514948;font-size:12px;white-space:nowrap}
 .sheet{border:1px solid var(--border);border-radius:17px;background:#fff;padding:10px;box-shadow:0 8px 24px #281a0a0c}
-.shoot-scroll{height:clamp(370px,calc(100dvh - 308px),660px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#b1a58e transparent;scroll-padding:0;display:flex;flex-direction:column;gap:12px}
+.shoot-scroll{height:auto;max-height:none;overflow:visible;touch-action:auto;display:flex;flex-direction:column;gap:12px}
 .shoot-card{border:1px solid #d5c7b9;border-radius:14px;background:#fff;overflow:hidden;flex:none;scroll-margin:0;box-shadow:0 3px 10px #33131209}
 .shoot-card.current{border:2px solid var(--gold);box-shadow:0 0 0 2px #a2947533,0 5px 16px #3313120d}
 .day-head{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--maroon);color:white;padding:13px 13px;border-bottom:2px solid var(--gold)}
@@ -47,9 +48,7 @@ main{max-width:850px;margin:auto;padding:14px 12px calc(22px + env(safe-area-ins
 .home-link{display:inline-flex;align-items:center;color:var(--maroon);font-size:13px;text-decoration:none;font-weight:750;margin:0 4px 13px}
 .embedded header,.embedded .home-link{display:none}
 .embedded main{padding:5px 4px 13px}
-.embedded .shoot-scroll{height:clamp(375px,calc(100dvh - 305px),660px)}
-@media(max-width:530px){.day-head{padding:11px 10px;gap:7px}.date-bundle{gap:6px}.day-name{font-size:14px}.numeric-date{font-size:16px}.participants{font-size:11px;padding:4px 6px}.pair-list{padding:9px;gap:8px}.pair-box{grid-template-columns:minmax(0,1fr) 23px minmax(0,1fr)}.pair-name{font-size:12.5px;padding:9px 4px}.pair-box.single .pair-name{font-size:14px}.shoot-scroll{height:clamp(400px,calc(100dvh - 300px),650px)}.embedded .shoot-scroll{height:clamp(405px,calc(100dvh - 280px),670px)}}
-@media(max-height:650px){.shoot-scroll,.embedded .shoot-scroll{height:390px}}
+@media(max-width:530px){.day-head{padding:11px 10px;gap:7px}.date-bundle{gap:6px}.day-name{font-size:14px}.numeric-date{font-size:16px}.participants{font-size:11px;padding:4px 6px}.pair-list{padding:9px;gap:8px}.pair-box{grid-template-columns:minmax(0,1fr) 23px minmax(0,1fr)}.pair-name{font-size:12.5px;padding:9px 4px}.pair-box.single .pair-name{font-size:14px}}
 </style>
 </head>
 <body>
@@ -131,7 +130,6 @@ main{max-width:850px;margin:auto;padding:14px 12px calc(22px + env(safe-area-ins
 (()=>{
 'use strict';
 const rows=Array.from(document.querySelectorAll('.shoot-card'));
-const scroll=document.getElementById('shootScroll');
 const qatarCalendar=new Intl.DateTimeFormat('en-US',{
   timeZone:'Asia/Qatar',year:'numeric',month:'2-digit',day:'2-digit'
 });
@@ -159,13 +157,11 @@ function update(){
   }
 }
 function scrollToDay(card){
-  // Scroll only enough to reveal this actual date without artificial blank
-  // padding at the start/end of the list.
-  const top=card.offsetTop-scroll.offsetTop;
-  const room=scroll.clientHeight-card.offsetHeight;
-  const desired=top-(room>0?Math.min(45,room/2):0);
-  const max=Math.max(0,scroll.scrollHeight-scroll.clientHeight);
-  scroll.scrollTop=Math.max(0,Math.min(desired,max));
+  // The full page scrolls; the list no longer creates a separate viewport.
+  // Keep some room above the current card when moving to today's assignment.
+  const cardY=card.getBoundingClientRect().top+window.scrollY;
+  const target=Math.max(0,cardY-140);
+  window.scrollTo({top:target,behavior:'instant'});
 }
 update();
 setInterval(update,60000);
