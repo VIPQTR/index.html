@@ -170,6 +170,8 @@
   .roster-tab[aria-selected="false"]:active{background:#a2947527}
   .sms-container{border:1px solid #a2947580;border-radius:16px;overflow:hidden;background:white}
   .sms-iframe{display:block;width:100%;height:clamp(590px,calc(100dvh - 140px),820px);border:0;background:white}
+  /* Shooting uses the natural height of its cards; SMS keeps its own scrollable viewport. */
+  #shootFrame{height:1px;min-height:0;overflow:hidden}
   @media(max-width:390px){.roster-tab{font-size:11.5px;padding:10px 3px}}
  </style>
 </head>
@@ -257,7 +259,7 @@
   </section>
   <section id="shootPanel" role="tabpanel" aria-labelledby="tabShoot" hidden>
     <div class="sms-container">
-      <iframe id="shootFrame" class="sms-iframe" title="كشف الرماية ومواعيد المشاركين" data-src="../ramaya/?embedded=1&amp;v=20261206-clean-current-day" loading="lazy"></iframe>
+      <iframe id="shootFrame" class="sms-iframe" title="كشف الرماية ومواعيد المشاركين" data-src="../ramaya/?embedded=1&amp;v=20261206-auto-height" loading="lazy"></iframe>
     </div>
   </section>
  </main>
@@ -274,6 +276,32 @@
  <script>
  (()=>{
    'use strict';
+
+   // A same-origin shooting iframe should grow to fit all its date cards.
+   // This removes the empty region beneath the list and leaves one page scroll.
+   const shootFrame=document.getElementById('shootFrame');
+   shootFrame.addEventListener('load',()=>{
+     let body;
+     try{body=shootFrame.contentDocument?.body;}catch(_){return;}
+     if(!body)return;
+     let previous=0;
+     const resizeShoot=()=>{
+       if(!shootFrame.isConnected)return;
+       const height=Math.max(1,Math.ceil(body.getBoundingClientRect().height)+1);
+       if(Math.abs(height-previous)>1){
+         previous=height;
+         shootFrame.style.height=height+'px';
+       }
+     };
+     resizeShoot();
+     if(typeof ResizeObserver!=='undefined'){
+       const observer=new ResizeObserver(resizeShoot);
+       observer.observe(body);
+       shootFrame.addEventListener('load',()=>observer.disconnect(),{once:true});
+     }
+     shootFrame.contentDocument.fonts?.ready?.then(resizeShoot);
+     window.addEventListener('resize',resizeShoot,{passive:true});
+   });
 
    // Single main-page URL; each roster keeps its independent display logic.
    const panels={recall:document.getElementById('recallPanel'),
