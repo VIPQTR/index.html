@@ -161,11 +161,30 @@
     .date{font-size:9px}
     .weekday{font-size:10px}
   }
+
+  /* Navigation across independent rosters. */
+  .roster-tabs{display:flex;gap:7px;margin:0 3px 13px}
+  .roster-tab{flex:1;min-width:0;border:1px solid var(--gold);border-radius:11px;background:white;color:var(--ad3am);padding:11px 4px;font:inherit;font-weight:800;font-size:13px;line-height:1.25;cursor:pointer;transition:background .12s}
+  .roster-tab[aria-selected="true"]{background:var(--ad3am);border-color:var(--ad3am);color:white}
+  .roster-tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .roster-tab[aria-selected="false"]:active{background:#a2947527}
+  .sms-container{border:1px solid #a2947580;border-radius:16px;overflow:hidden;background:white}
+  .sms-iframe{display:block;width:100%;height:clamp(590px,calc(100dvh - 140px),820px);border:0;background:white}
+  .shoot-placeholder{border:1px solid #a2947580;border-radius:16px;background:#fff;text-align:center;padding:38px 16px;color:var(--ad3am)}
+  .shoot-placeholder h2{font-size:19px;margin:0 0 9px}
+  .shoot-placeholder p{font-size:14px;line-height:1.8;color:#5a5150;margin:0}
+  @media(max-width:390px){.roster-tab{font-size:11.5px;padding:10px 3px}}
  </style>
 </head>
 <body>
  <header class="head"><div class="head-inner"><img class="logo" src="./icon.png" alt="" width="48" height="48"><div><h1>كشف الاستدعاء اليومي</h1></div></div></header>
  <main>
+  <nav class="roster-tabs" role="tablist" aria-label="اختيار الكشف">
+    <button type="button" class="roster-tab" id="tabRecall" role="tab" aria-selected="true" aria-controls="recallPanel">كشف الاستدعاء</button>
+    <button type="button" class="roster-tab" id="tabSms" role="tab" aria-selected="false" aria-controls="smsPanel">كشف SMS</button>
+    <button type="button" class="roster-tab" id="tabShoot" role="tab" aria-selected="false" aria-controls="shootPanel">كشف الرماية</button>
+  </nav>
+  <div id="recallPanel" role="tabpanel" aria-labelledby="tabRecall">
   <div class="guide"><button class="return" id="goToday" type="button">العودة إلى اليوم</button></div>
   <section class="board" aria-label="جدول الاستدعاء المتحرك">
    <div class="labels" aria-hidden="true"><span>الاسم</span><span>اليوم</span><span>التاريخ</span><span>رقم الهاتف</span></div>
@@ -234,6 +253,18 @@
   </section>
   <p class="foot">اضغط على أي رقم لإظهار خيارات الاتصال أو واتساب.</p>
   <p class="foot" id="liveStatus" role="status">عرض الكشف الافتراضي — لم يتم تفعيل المزامنة المباشرة بعد.</p>
+  </div>
+  <section id="smsPanel" role="tabpanel" aria-labelledby="tabSms" hidden>
+    <div class="sms-container">
+      <iframe id="smsFrame" class="sms-iframe" title="كشف رسائل SMS الأسبوعي" data-src="../sms/?embedded=1" loading="lazy"></iframe>
+    </div>
+  </section>
+  <section id="shootPanel" role="tabpanel" aria-labelledby="tabShoot" hidden>
+    <div class="shoot-placeholder">
+      <h2>كشف الرماية</h2>
+      <p>قيد التجهيز — ستضاف أسماء المشاركين وطريقة عرض الكشف بعد اعتماد البيانات.</p>
+    </div>
+  </section>
  </main>
  <div class="modal" id="contactModal" hidden>
   <section class="panel" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
@@ -248,6 +279,40 @@
  <script>
  (()=>{
    'use strict';
+
+   // Single main-page URL; each roster keeps its independent display logic.
+   const panels={recall:document.getElementById('recallPanel'),
+                 sms:document.getElementById('smsPanel'),
+                 shoot:document.getElementById('shootPanel')};
+   const tabs={recall:document.getElementById('tabRecall'),
+               sms:document.getElementById('tabSms'),
+               shoot:document.getElementById('tabShoot')};
+   function selectRoster(target){
+     if(!panels[target])return;
+     for(const [id,panel] of Object.entries(panels)){
+       const active=id===target;
+       panel.hidden=!active;
+       tabs[id].setAttribute('aria-selected',String(active));
+       tabs[id].tabIndex=active?0:-1;
+     }
+     // Defer loading the independent SMS roster until first selected.
+     if(target==='sms'){
+       const frame=document.getElementById('smsFrame');
+       if(!frame.getAttribute('src'))frame.setAttribute('src',frame.dataset.src);
+     }
+   }
+   for(const [id,tab] of Object.entries(tabs)){
+     tab.addEventListener('click',()=>selectRoster(id));
+     tab.addEventListener('keydown',event=>{
+       if(event.key!=='ArrowRight'&&event.key!=='ArrowLeft')return;
+       event.preventDefault();
+       const order=['recall','sms','shoot'];
+       const next=order[(order.indexOf(id)+(event.key==='ArrowLeft'?1:order.length-1))%order.length];
+       selectRoster(next);tabs[next].focus();
+     });
+   }
+   selectRoster('recall');
+
    const wheel=document.getElementById('wheel');
    // Read the six-person sequence from the original approved roster.
    // The same six employees recur in exactly the same order, one per calendar day.
