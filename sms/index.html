@@ -104,7 +104,7 @@
 <body>
  <header class="head"><div class="head-inner"><img class="logo" src="../istidaa/icon.png" alt="" width="48" height="48"><div><h1>كشف رسائل SMS الأسبوعي</h1></div></div></header>
  <main>
-  <div class="guide"><button class="return" id="goToday" type="button">العودة إلى اليوم</button></div>
+
   <section class="board" aria-label="كشف رسائل SMS الأسبوعي المتحرك">
    <div class="labels" aria-hidden="true"><span>الاسم</span><span>من</span><span>إلى</span><span>رقم الهاتف</span></div>
    <div class="wheel-shell">
@@ -249,76 +249,74 @@
       return Math.round((Date.UTC(parts[0],parts[1]-1,parts[2])-Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()))/86400000);
    };
    const labelDelta=n=>n===0?'اليوم':n===-1?'أمس':n===1?'غداً':n===-2?'قبل يومين':n===2?'بعد غد':n<0?'سابق':'قادم';
+   // The person assigned to this actual week is the ONLY highlighted row.
+   // Scrolling the list does not move the highlight to the center item.
+   const currentWeekIndex=rows.findIndex(row=>row.dataset.date<=todayIso && todayIso<=row.dataset.end);
    const initialIndex=(()=>{
-      const current=rows.findIndex(r=>r.dataset.date<=todayIso && todayIso<=r.dataset.end);
-      if(current!==-1)return current;
-      const upcoming=rows.findIndex(r=>r.dataset.date>todayIso);
-      return upcoming!==-1?upcoming:rows.length-1;
+     if(currentWeekIndex!==-1)return currentWeekIndex;
+     const next=rows.findIndex(row=>row.dataset.date>todayIso);
+     return next!==-1?next:rows.length-1;
    })();
-   const returnBtn=document.getElementById('goToday');
-   const currentWeekIndex=rows.findIndex(r=>r.dataset.date<=todayIso && todayIso<=r.dataset.end);
-   if(currentWeekIndex<0)returnBtn.textContent=rows[0].dataset.date>todayIso?'بداية الكشف':'نهاية الكشف';
-   else returnBtn.textContent='العودة إلى هذا الأسبوع';
-   let activeIndex=-1;
-   function showSelection(index){
-     if(index===activeIndex)return;
-     activeIndex=index;
-     const selected=rows[index],start=selected.dataset.date,end=selected.dataset.end;
-     rows.forEach((r,i)=>{
-       r.classList.toggle('active',i===index);
-       r.classList.toggle('near',Math.abs(i-index)===1);
-       if(i===index)r.setAttribute('aria-current','true');else r.removeAttribute('aria-current');
+   function highlightDutyWeek(){
+     rows.forEach((row,index)=>{
+       const active=index===currentWeekIndex;
+       row.classList.toggle('active',active);
+       row.classList.remove('near');
+       if(active)row.setAttribute('aria-current','true');
+       else row.removeAttribute('aria-current');
      });
-     const startDelta=dateDelta(start),endDelta=dateDelta(end);
-     const badge=startDelta<=0&&endDelta>=0?'هذا الأسبوع':
-       startDelta>0&&startDelta<=7?'الأسبوع القادم':
-       endDelta<0&&endDelta>=-7?'الأسبوع الماضي':
-       endDelta<0?'سابق':'قادم';
-     document.getElementById('selectionName').textContent=selected.querySelector('.person').textContent;
-     document.getElementById('selectionDate').textContent=showDate(start)+' – '+showDate(end);
-     document.getElementById('selectionDate').dateTime=start;
-     document.getElementById('selectionBadge').textContent=badge;
-     document.getElementById('selectionCaption').textContent=startDelta<=0&&endDelta>=0?
-       'المكلّف برسائل SMS هذا الأسبوع':'المكلّف برسائل SMS في الأسبوع المحدد';
-   }
-   function closest(){
-     const center=wheel.getBoundingClientRect().top+wheel.clientHeight/2;
-     let best=0,dist=Infinity;
-     rows.forEach((r,i)=>{
-        const box=r.getBoundingClientRect();
-        const d=Math.abs((box.top+box.bottom)/2-center);
-        if(d<dist){dist=d;best=i;}
-     });
-     showSelection(best);
+     const person=document.getElementById('selectionName');
+     const date=document.getElementById('selectionDate');
+     const badge=document.getElementById('selectionBadge');
+     const caption=document.getElementById('selectionCaption');
+     if(currentWeekIndex===-1){
+       person.textContent='لا يوجد مكلّف لهذا الأسبوع في الكشف الحالي';
+       date.textContent='—';date.removeAttribute('datetime');
+       badge.textContent='خارج الكشف';
+       caption.textContent='المكلّف برسائل SMS';
+       return;
+     }
+     const current=rows[currentWeekIndex];
+     person.textContent=current.querySelector('.person').textContent;
+     date.textContent=showDate(current.dataset.date)+' – '+showDate(current.dataset.end);
+     date.dateTime=current.dataset.date;
+     badge.textContent='هذا الأسبوع';
+     caption.textContent='المكلّف برسائل SMS هذا الأسبوع';
    }
    function jump(index,behavior='smooth'){
      index=Math.max(0,Math.min(rows.length-1,index));
-     const r=rows[index];
-     const y=r.offsetTop+(r.offsetHeight-wheel.clientHeight)/2;
-     wheel.scrollTo({top:y,behavior});
-     showSelection(index);
+     const row=rows[index];
+     wheel.scrollTo({top:row.offsetTop+(row.offsetHeight-wheel.clientHeight)/2,behavior});
    }
-   rows.forEach((r,i)=>r.addEventListener('click',ev=>{
-      if(ev.target.closest('.phone-button'))return;
-      jump(i);
+   rows.forEach((row,index)=>row.addEventListener('click',event=>{
+     if(event.target.closest('.phone-button'))return;
+     jump(index);
    }));
-   let ticking=false;
-   wheel.addEventListener('scroll',()=>{
-     if(ticking)return;
-     ticking=true;
-     requestAnimationFrame(()=>{closest();ticking=false;});
-   },{passive:true});
    wheel.addEventListener('keydown',event=>{
      if(event.target.closest('button'))return;
-     if(['ArrowDown','ArrowUp','Home','End'].includes(event.key)){
-       event.preventDefault();
-       const idx=event.key==='Home'?0:event.key==='End'?rows.length-1:activeIndex+(event.key==='ArrowDown'?1:-1);
-       jump(idx);
-     }
+     if(!['ArrowDown','ArrowUp','Home','End'].includes(event.key))return;
+     event.preventDefault();
+     const center=wheel.scrollTop+wheel.clientHeight/2;
+     let nearest=0,distance=Infinity;
+     rows.forEach((row,i)=>{
+       const delta=Math.abs(row.offsetTop+row.offsetHeight/2-center);
+       if(delta<distance){nearest=i;distance=delta;}
+     });
+     const index=event.key==='Home'?0:event.key==='End'?rows.length-1:
+       nearest+(event.key==='ArrowDown'?1:-1);
+     jump(index);
    });
-   returnBtn.addEventListener('click',()=>jump(initialIndex));
+   highlightDutyWeek();
    requestAnimationFrame(()=>jump(initialIndex,'instant'));
-   window.addEventListener('resize',()=>jump(activeIndex<0?initialIndex:activeIndex,'instant'));
+   // Reposition on a resized viewport without altering the highlighted row.
+   window.addEventListener('resize',()=>jump(initialIndex,'instant'));
+   function checkNewDay(){
+     const now=new Date();
+     if(iso(new Date(now.getFullYear(),now.getMonth(),now.getDate()))!==todayIso)
+       location.reload();
+   }
+   window.addEventListener('pageshow',checkNewDay);
+   document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNewDay();});
 
    // Contact options: all source numbers are 8-digit mobile numbers in Qatar.
    const modal=document.getElementById('contactModal');
