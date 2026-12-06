@@ -22,9 +22,11 @@ header{background:var(--maroon);color:#fff;padding:calc(16px + env(safe-area-ins
 .logo{width:48px;height:48px;object-fit:cover;border-radius:11px;border:1px solid #ffffff66}
 h1{font-size:23px;margin:0;font-weight:800}
 main{max-width:850px;margin:auto;padding:14px 12px calc(22px + env(safe-area-inset-bottom,0px))}
-.intro{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:0 3px 13px;color:var(--maroon);font-size:14px}
-.intro strong{font-weight:800}
-.count{color:#514948;font-size:12px;white-space:nowrap}
+.variant-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 3px 13px}
+.variant-tab{min-height:47px;border:1px solid var(--gold);background:white;color:var(--maroon);border-radius:12px;padding:9px 7px;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.variant-tab[aria-selected="true"]{background:var(--maroon);border-color:var(--maroon);color:white}
+.variant-tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
 .sheet{border:1px solid var(--border);border-radius:17px;background:#fff;padding:10px;box-shadow:0 8px 24px #281a0a0c}
 .shoot-scroll{height:auto;max-height:none;overflow:visible;touch-action:auto;display:flex;flex-direction:column;gap:12px}
 .shoot-card{border:1px solid #d5c7b9;border-radius:14px;background:#fff;overflow:hidden;flex:none;scroll-margin:0;box-shadow:0 3px 10px #33131209}
@@ -55,115 +57,176 @@ main{max-width:850px;margin:auto;padding:14px 12px calc(22px + env(safe-area-ins
 <header><div class="head-inner"><img src="../istidaa/icon.png" alt="" class="logo" width="48" height="48"><h1>كشف الرماية</h1></div></header>
 <main>
 <a class="home-link" href="../istidaa/">العودة إلى الكشوف</a>
-<div class="intro"><strong>مواعيد الرماية والمشاركون</strong><span class="count">7 أيام · 15 اسماً</span></div>
-<div class="sheet">
- <div class="shoot-scroll" id="shootScroll" tabindex="0" aria-label="التمرير بين أيام الرماية">
 
-  <section class="shoot-card" data-date="2026-12-06" aria-label="الأحد 12/06/2026، 1 مشاركين">
-    <div class="day-head">
-      <div class="date-bundle"><span class="day-name">الأحد</span><strong class="numeric-date" dir="ltr">12/06</strong><span class="year">2026</span></div>
-      <div class="day-info"><span class="participants">مشارك واحد</span><span class="today-flag" hidden>موعد اليوم</span></div>
-    </div>
-    <div class="pair-list"><div class="pair-box single" role="group" aria-label="حمد راشد المري"><span class="pair-name">حمد راشد المري</span></div></div>
-  </section>
-
-  <section class="shoot-card" data-date="2026-12-07" aria-label="الاثنين 12/07/2026، 4 مشاركين">
-    <div class="day-head">
-      <div class="date-bundle"><span class="day-name">الاثنين</span><strong class="numeric-date" dir="ltr">12/07</strong><span class="year">2026</span></div>
-      <div class="day-info"><span class="participants">4 مشاركين</span><span class="today-flag" hidden>موعد اليوم</span></div>
-    </div>
-    <div class="pair-list"><div class="pair-box" role="group" aria-label="احمد علي العبدالله مع محمد يوسف الحر"><span class="pair-name">احمد علي العبدالله</span><span class="pair-plus" aria-hidden="true">+</span><span class="pair-name">محمد يوسف الحر</span></div>
-      <div class="pair-box" role="group" aria-label="مبارك احمد الراشدي مع سعود فرحان العنزي"><span class="pair-name">مبارك احمد الراشدي</span><span class="pair-plus" aria-hidden="true">+</span><span class="pair-name">سعود فرحان العنزي</span></div></div>
-  </section>
-
-  <section class="shoot-card" data-date="2026-12-08" aria-label="الثلاثاء 12/08/2026، 2 مشاركين">
-    <div class="day-head">
-      <div class="date-bundle"><span class="day-name">الثلاثاء</span><strong class="numeric-date" dir="ltr">12/08</strong><span class="year">2026</span></div>
-      <div class="day-info"><span class="participants">مشاركان</span><span class="today-flag" hidden>موعد اليوم</span></div>
-    </div>
-    <div class="pair-list"><div class="pair-box" role="group" aria-label="سعيد عبدالعزيز العيد مع تميم محاضر اليافعي"><span class="pair-name">سعيد عبدالعزيز العيد</span><span class="pair-plus" aria-hidden="true">+</span><span class="pair-name">تميم محاضر اليافعي</span></div></div>
-  </section>
-
-  <section class="shoot-card" data-date="2026-12-09" aria-label="الأربعاء 12/09/2026، 1 مشاركين">
-    <div class="day-head">
-      <div class="date-bundle"><span class="day-name">الأربعاء</span><strong class="numeric-date" dir="ltr">12/09</strong><span class="year">2026</span></div>
-      <div class="day-info"><span class="participants">مشارك واحد</span><span class="today-flag" hidden>موعد اليوم</span></div>
-    </div>
-    <div class="pair-list"><div class="pair-box single" role="group" aria-label="ناصر فارس السميطي"><span class="pair-name">ناصر فارس السميطي</span></div></div>
-  </section>
-
-  <section class="shoot-card" data-date="2026-12-10" aria-label="الخميس 12/10/2026، 2 مشاركين">
-    <div class="day-head">
-      <div class="date-bundle"><span class="day-name">الخميس</span><strong class="numeric-date" dir="ltr">12/10</strong><span class="year">2026</span></div>
-      <div class="day-info"><span class="participants">مشاركان</span><span class="today-flag" hidden>موعد اليوم</span></div>
-    </div>
-    <div class="pair-list"><div class="pair-box" role="group" aria-label="عبدالرحمن مبارك الدوسري مع مبارك ناصر السليطي"><span class="pair-name">عبدالرحمن مبارك الدوسري</span><span class="pair-plus" aria-hidden="true">+</span><span class="pair-name">مبارك ناصر السليطي</span></div></div>
-  </section>
-
-  <section class="shoot-card" data-date="2026-12-13" aria-label="الأحد 12/13/2026، 4 مشاركين">
-    <div class="day-head">
-      <div class="date-bundle"><span class="day-name">الأحد</span><strong class="numeric-date" dir="ltr">12/13</strong><span class="year">2026</span></div>
-      <div class="day-info"><span class="participants">4 مشاركين</span><span class="today-flag" hidden>موعد اليوم</span></div>
-    </div>
-    <div class="pair-list"><div class="pair-box" role="group" aria-label="راشد محمد المهندي مع سعود محمد اللواء"><span class="pair-name">راشد محمد المهندي</span><span class="pair-plus" aria-hidden="true">+</span><span class="pair-name">سعود محمد اللواء</span></div>
-      <div class="pair-box" role="group" aria-label="راشد علي المري مع طلال حسن الحمادي"><span class="pair-name">راشد علي المري</span><span class="pair-plus" aria-hidden="true">+</span><span class="pair-name">طلال حسن الحمادي</span></div></div>
-  </section>
-
-  <section class="shoot-card" data-date="2026-12-14" aria-label="الاثنين 12/14/2026، 1 مشاركين">
-    <div class="day-head">
-      <div class="date-bundle"><span class="day-name">الاثنين</span><strong class="numeric-date" dir="ltr">12/14</strong><span class="year">2026</span></div>
-      <div class="day-info"><span class="participants">مشارك واحد</span><span class="today-flag" hidden>موعد اليوم</span></div>
-    </div>
-    <div class="pair-list"><div class="pair-box single" role="group" aria-label="الدانة محمد الدوسري"><span class="pair-name">الدانة محمد الدوسري</span></div></div>
-  </section>
+<nav class="variant-tabs" role="tablist" aria-label="نوع كشف الرماية">
+ <button type="button" id="approvedTab" class="variant-tab" role="tab" aria-controls="approvedPanel" aria-selected="true">الكشف المعتمد</button>
+ <button type="button" id="proposedTab" class="variant-tab" role="tab" aria-controls="proposedPanel" aria-selected="false">الكشف المقترح</button>
+</nav>
+<section class="sheet" role="tabpanel" aria-labelledby="approvedTab" id="approvedPanel">
+ <div class="shoot-scroll" aria-label="الكشف المعتمد للرماية">
+  <section class="shoot-card" data-date="2026-12-06" aria-label="الأحد 12/06/2026، مشارك واحد">
+  <div class="day-head">
+   <div class="date-bundle"><span class="day-name">الأحد</span><strong class="numeric-date" dir="ltr">12/06</strong><span class="year">2026</span></div>
+   <div class="day-info"><span class="participants">مشارك واحد</span><span class="today-flag" hidden>موعد اليوم</span></div>
+  </div>
+  <div class="pair-list"><div class="pair-box single" role="group" aria-label="حمد راشد المري"><span class="pair-name">حمد راشد المري</span></div></div>
+ </section>
+<section class="shoot-card" data-date="2026-12-07" aria-label="الاثنين 12/07/2026، 6 مشاركين">
+  <div class="day-head">
+   <div class="date-bundle"><span class="day-name">الاثنين</span><strong class="numeric-date" dir="ltr">12/07</strong><span class="year">2026</span></div>
+   <div class="day-info"><span class="participants">6 مشاركين</span><span class="today-flag" hidden>موعد اليوم</span></div>
+  </div>
+  <div class="pair-list"><div class="pair-box" role="group" aria-label="احمد علي العبدالله مع محمد يوسف الحر"><span class="pair-name">احمد علي العبدالله</span><span class="pair-plus" aria-hidden="true">+</span><span class="pair-name">محمد يوسف الحر</span></div>
+<div class="pair-box" role="group" aria-label="مبارك احمد الراشدي مع تميم محاضر اليافعي"><span class="pair-name">مبارك احمد الراشدي</span><span class="pair-plus" aria-hidden="true">+</span><span class="pair-name">تميم محاضر اليافعي</span></div>
+<div class="pair-box" role="group" aria-label="مبارك ناصر السليطي مع سعود فرحان العنزي"><span class="pair-name">مبارك ناصر السليطي</span><span class="pair-plus" aria-hidden="true">+</span><span class="pair-name">سعود فرحان العنزي</span></div></div>
+ </section>
+<section class="shoot-card" data-date="2026-12-08" aria-label="الثلاثاء 12/08/2026، مشارك واحد">
+  <div class="day-head">
+   <div class="date-bundle"><span class="day-name">الثلاثاء</span><strong class="numeric-date" dir="ltr">12/08</strong><span class="year">2026</span></div>
+   <div class="day-info"><span class="participants">مشارك واحد</span><span class="today-flag" hidden>موعد اليوم</span></div>
+  </div>
+  <div class="pair-list"><div class="pair-box single" role="group" aria-label="سعيد عبدالعزيز العيد"><span class="pair-name">سعيد عبدالعزيز العيد</span></div></div>
+ </section>
+<section class="shoot-card" data-date="2026-12-09" aria-label="الأربعاء 12/09/2026، مشاركان">
+  <div class="day-head">
+   <div class="date-bundle"><span class="day-name">الأربعاء</span><strong class="numeric-date" dir="ltr">12/09</strong><span class="year">2026</span></div>
+   <div class="day-info"><span class="participants">مشاركان</span><span class="today-flag" hidden>موعد اليوم</span></div>
+  </div>
+  <div class="pair-list"><div class="pair-box" role="group" aria-label="ناصر فارس السميطي مع طلال حسن الحمادي"><span class="pair-name">ناصر فارس السميطي</span><span class="pair-plus" aria-hidden="true">+</span><span class="pair-name">طلال حسن الحمادي</span></div></div>
+ </section>
+<section class="shoot-card" data-date="2026-12-10" aria-label="الخميس 12/10/2026، مشاركان">
+  <div class="day-head">
+   <div class="date-bundle"><span class="day-name">الخميس</span><strong class="numeric-date" dir="ltr">12/10</strong><span class="year">2026</span></div>
+   <div class="day-info"><span class="participants">مشاركان</span><span class="today-flag" hidden>موعد اليوم</span></div>
+  </div>
+  <div class="pair-list"><div class="pair-box" role="group" aria-label="عبدالرحمن مبارك الدوسري مع راشد علي المري"><span class="pair-name">عبدالرحمن مبارك الدوسري</span><span class="pair-plus" aria-hidden="true">+</span><span class="pair-name">راشد علي المري</span></div></div>
+ </section>
+<section class="shoot-card" data-date="2026-12-13" aria-label="الأحد 12/13/2026، مشاركان">
+  <div class="day-head">
+   <div class="date-bundle"><span class="day-name">الأحد</span><strong class="numeric-date" dir="ltr">12/13</strong><span class="year">2026</span></div>
+   <div class="day-info"><span class="participants">مشاركان</span><span class="today-flag" hidden>موعد اليوم</span></div>
+  </div>
+  <div class="pair-list"><div class="pair-box" role="group" aria-label="راشد محمد المهندي مع سعود محمد اللواء"><span class="pair-name">راشد محمد المهندي</span><span class="pair-plus" aria-hidden="true">+</span><span class="pair-name">سعود محمد اللواء</span></div></div>
+ </section>
+<section class="shoot-card" data-date="2026-12-14" aria-label="الاثنين 12/14/2026، مشارك واحد">
+  <div class="day-head">
+   <div class="date-bundle"><span class="day-name">الاثنين</span><strong class="numeric-date" dir="ltr">12/14</strong><span class="year">2026</span></div>
+   <div class="day-info"><span class="participants">مشارك واحد</span><span class="today-flag" hidden>موعد اليوم</span></div>
+  </div>
+  <div class="pair-list"><div class="pair-box single" role="group" aria-label="الدانة محمد الدوسري"><span class="pair-name">الدانة محمد الدوسري</span></div></div>
+ </section>
  </div>
-
-</div>
-
+</section>
+<section class="sheet" role="tabpanel" aria-labelledby="proposedTab" id="proposedPanel" hidden>
+ <div class="shoot-scroll" aria-label="الكشف المقترح للرماية">
+  <section class="shoot-card" data-date="2026-12-06" aria-label="الأحد 12/06/2026، مشارك واحد">
+  <div class="day-head">
+   <div class="date-bundle"><span class="day-name">الأحد</span><strong class="numeric-date" dir="ltr">12/06</strong><span class="year">2026</span></div>
+   <div class="day-info"><span class="participants">مشارك واحد</span><span class="today-flag" hidden>موعد اليوم</span></div>
+  </div>
+  <div class="pair-list"><div class="pair-box single" role="group" aria-label="حمد راشد المري"><span class="pair-name">حمد راشد المري</span></div></div>
+ </section>
+<section class="shoot-card" data-date="2026-12-07" aria-label="الاثنين 12/07/2026، 4 مشاركين">
+  <div class="day-head">
+   <div class="date-bundle"><span class="day-name">الاثنين</span><strong class="numeric-date" dir="ltr">12/07</strong><span class="year">2026</span></div>
+   <div class="day-info"><span class="participants">4 مشاركين</span><span class="today-flag" hidden>موعد اليوم</span></div>
+  </div>
+  <div class="pair-list"><div class="pair-box" role="group" aria-label="احمد علي العبدالله مع محمد يوسف الحر"><span class="pair-name">احمد علي العبدالله</span><span class="pair-plus" aria-hidden="true">+</span><span class="pair-name">محمد يوسف الحر</span></div>
+<div class="pair-box" role="group" aria-label="مبارك احمد الراشدي مع سعود فرحان العنزي"><span class="pair-name">مبارك احمد الراشدي</span><span class="pair-plus" aria-hidden="true">+</span><span class="pair-name">سعود فرحان العنزي</span></div></div>
+ </section>
+<section class="shoot-card" data-date="2026-12-08" aria-label="الثلاثاء 12/08/2026، مشاركان">
+  <div class="day-head">
+   <div class="date-bundle"><span class="day-name">الثلاثاء</span><strong class="numeric-date" dir="ltr">12/08</strong><span class="year">2026</span></div>
+   <div class="day-info"><span class="participants">مشاركان</span><span class="today-flag" hidden>موعد اليوم</span></div>
+  </div>
+  <div class="pair-list"><div class="pair-box" role="group" aria-label="سعيد عبدالعزيز العيد مع تميم محاضر اليافعي"><span class="pair-name">سعيد عبدالعزيز العيد</span><span class="pair-plus" aria-hidden="true">+</span><span class="pair-name">تميم محاضر اليافعي</span></div></div>
+ </section>
+<section class="shoot-card" data-date="2026-12-09" aria-label="الأربعاء 12/09/2026، مشارك واحد">
+  <div class="day-head">
+   <div class="date-bundle"><span class="day-name">الأربعاء</span><strong class="numeric-date" dir="ltr">12/09</strong><span class="year">2026</span></div>
+   <div class="day-info"><span class="participants">مشارك واحد</span><span class="today-flag" hidden>موعد اليوم</span></div>
+  </div>
+  <div class="pair-list"><div class="pair-box single" role="group" aria-label="ناصر فارس السميطي"><span class="pair-name">ناصر فارس السميطي</span></div></div>
+ </section>
+<section class="shoot-card" data-date="2026-12-10" aria-label="الخميس 12/10/2026، مشاركان">
+  <div class="day-head">
+   <div class="date-bundle"><span class="day-name">الخميس</span><strong class="numeric-date" dir="ltr">12/10</strong><span class="year">2026</span></div>
+   <div class="day-info"><span class="participants">مشاركان</span><span class="today-flag" hidden>موعد اليوم</span></div>
+  </div>
+  <div class="pair-list"><div class="pair-box" role="group" aria-label="عبدالرحمن مبارك الدوسري مع مبارك ناصر السليطي"><span class="pair-name">عبدالرحمن مبارك الدوسري</span><span class="pair-plus" aria-hidden="true">+</span><span class="pair-name">مبارك ناصر السليطي</span></div></div>
+ </section>
+<section class="shoot-card" data-date="2026-12-13" aria-label="الأحد 12/13/2026، 4 مشاركين">
+  <div class="day-head">
+   <div class="date-bundle"><span class="day-name">الأحد</span><strong class="numeric-date" dir="ltr">12/13</strong><span class="year">2026</span></div>
+   <div class="day-info"><span class="participants">4 مشاركين</span><span class="today-flag" hidden>موعد اليوم</span></div>
+  </div>
+  <div class="pair-list"><div class="pair-box" role="group" aria-label="راشد محمد المهندي مع سعود محمد اللواء"><span class="pair-name">راشد محمد المهندي</span><span class="pair-plus" aria-hidden="true">+</span><span class="pair-name">سعود محمد اللواء</span></div>
+<div class="pair-box" role="group" aria-label="راشد علي المري مع طلال حسن الحمادي"><span class="pair-name">راشد علي المري</span><span class="pair-plus" aria-hidden="true">+</span><span class="pair-name">طلال حسن الحمادي</span></div></div>
+ </section>
+<section class="shoot-card" data-date="2026-12-14" aria-label="الاثنين 12/14/2026، مشارك واحد">
+  <div class="day-head">
+   <div class="date-bundle"><span class="day-name">الاثنين</span><strong class="numeric-date" dir="ltr">12/14</strong><span class="year">2026</span></div>
+   <div class="day-info"><span class="participants">مشارك واحد</span><span class="today-flag" hidden>موعد اليوم</span></div>
+  </div>
+  <div class="pair-list"><div class="pair-box single" role="group" aria-label="الدانة محمد الدوسري"><span class="pair-name">الدانة محمد الدوسري</span></div></div>
+ </section>
+ </div>
+</section>
 </main>
 <script>
 (()=>{
 'use strict';
-const rows=Array.from(document.querySelectorAll('.shoot-card'));
-const qatarCalendar=new Intl.DateTimeFormat('en-US',{
-  timeZone:'Asia/Qatar',year:'numeric',month:'2-digit',day:'2-digit'
-});
-// Use Qatar calendar dates, not an arbitrary viewer/device timezone.
-function dateToday(){
-  const parts=Object.fromEntries(qatarCalendar.formatToParts(new Date()).map(x=>[x.type,x.value]));
-  return parts.year+'-'+parts.month+'-'+parts.day;
+const panels={approved:document.getElementById('approvedPanel'),proposed:document.getElementById('proposedPanel')};
+const tabs={approved:document.getElementById('approvedTab'),proposed:document.getElementById('proposedTab')};
+const allRows=[...document.querySelectorAll('.shoot-card')];
+const formatter=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Qatar',year:'numeric',month:'2-digit',day:'2-digit'});
+function qatarDay(){
+ const parts=Object.fromEntries(formatter.formatToParts(new Date()).map(x=>[x.type,x.value]));
+ return parts.year+'-'+parts.month+'-'+parts.day;
 }
-let marked=null,lastDate='';
-function update(){
-  const today=dateToday();
-  if(today===lastDate)return;
-  lastDate=today;
-  const current=rows.find(row=>row.dataset.date===today)||null;
-  for(const row of rows){
-    const active=row===current;
-    row.classList.toggle('current',active);
-    row.querySelector('.today-flag').hidden=!active;
-    if(active)row.setAttribute('aria-current','date');
-    else row.removeAttribute('aria-current');
-  }
-  if(marked!==current){
-    marked=current;
-    if(current)requestAnimationFrame(()=>scrollToDay(current));
-  }
+let active='approved',lastDay='',marked=null;
+function refresh(force=false){
+ const today=qatarDay();
+ if(today===lastDay&&!force)return;
+ lastDay=today;
+ for(const row of allRows){
+  const isToday=row.dataset.date===today;
+  row.classList.toggle('current',isToday);
+  row.querySelector('.today-flag').hidden=!isToday;
+  if(isToday)row.setAttribute('aria-current','date');
+  else row.removeAttribute('aria-current');
+ }
+ const target=panels[active].querySelector('.shoot-card.current');
+ if(target!==marked){marked=target;if(target)requestAnimationFrame(()=>scrollToDay(target));}
 }
 function scrollToDay(card){
-  // The full page scrolls; the list no longer creates a separate viewport.
-  // Keep some room above the current card when moving to today's assignment.
-  const cardY=card.getBoundingClientRect().top+window.scrollY;
-  const target=Math.max(0,cardY-140);
-  window.scrollTo({top:target,behavior:'instant'});
+ const y=card.getBoundingClientRect().top+window.scrollY;
+ window.scrollTo({top:Math.max(0,y-140),behavior:'instant'});
 }
-update();
-setInterval(update,60000);
-document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden)update();
-});
-window.addEventListener('pageshow',update);
+function setTab(name){
+ if(!panels[name])return;
+ active=name;
+ for(const id of Object.keys(panels)){
+  const current=id===name;
+  panels[id].hidden=!current;
+  tabs[id].setAttribute('aria-selected',String(current));
+  tabs[id].tabIndex=current?0:-1;
+ }
+ refresh(true);
+}
+for(const [id,tab] of Object.entries(tabs)){
+ tab.addEventListener('click',()=>setTab(id));
+ tab.addEventListener('keydown',event=>{
+  if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
+  event.preventDefault();
+  const next=id==='approved'?'proposed':'approved';
+  setTab(next);tabs[next].focus();
+ });
+}
+setTab('approved');
+setInterval(refresh,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+window.addEventListener('pageshow',refresh);
 })();
 </script>
 </body></html>
