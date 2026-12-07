@@ -338,7 +338,33 @@
        selectRoster(next);tabs[next].focus();
      });
    }
-   selectRoster('recall');
+   // Select the opening roster by Qatar local time, regardless of device timezone.
+   // 05:00–13:29 shooting, 13:30–23:29 SMS, 23:30–04:59 recall.
+   const qatarClock=new Intl.DateTimeFormat('en-GB',{
+     timeZone:'Asia/Qatar',hour:'2-digit',minute:'2-digit',hourCycle:'h23'
+   });
+   function openingRoster(){
+     const parts=Object.fromEntries(qatarClock.formatToParts(new Date()).map(p=>[p.type,p.value]));
+     const minuteOfDay=Number(parts.hour)*60+Number(parts.minute);
+     if(minuteOfDay>=300 && minuteOfDay<810)return 'shoot';
+     if(minuteOfDay>=810 && minuteOfDay<1410)return 'sms';
+     return 'recall';
+   }
+   function selectOpeningRoster(){selectRoster(openingRoster());}
+   selectOpeningRoster();
+   // Reopen from the iPhone home screen or back/forward cache:
+   // choose the new scheduled tab, without auto-switching during active use.
+   window.addEventListener('pageshow',event=>{
+     if(event.persisted)selectOpeningRoster();
+   });
+   let rosterWasHidden=false;
+   document.addEventListener('visibilitychange',()=>{
+     if(document.visibilityState==='hidden')rosterWasHidden=true;
+     else if(rosterWasHidden){
+       rosterWasHidden=false;
+       selectOpeningRoster();
+     }
+   });
 
    const wheel=document.getElementById('wheel');
    // Read the six-person sequence from the original approved roster.
