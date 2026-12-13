@@ -209,8 +209,10 @@ $('publish').addEventListener('click',async()=>{
   message('تأكيد Face ID مطلوب لكل عملية نشر…');
   const verified=await authenticate();
   message('تم تأكيد الهوية. يجري إرسال الكشف إلى GitHub…');
-  const result=await api('/publish',{data},verified.token);
-  window.VIPQTRDraft.markPublished();
+  const result=await api('/publish',{
+   data,basePublishedAt:window.VIPQTRDraft.getBasePublishedAt()
+  },verified.token);
+  window.VIPQTRDraft.markPublished(result.updatedAt);
   message('نُشرت التعديلات بنجاح. رقم النشر: '+result.commit.slice(0,10)+'.');
   ownerToken=verified.token;ownerRole=verified.member.role;
   if(ownerRole==='owner')await showMembers().catch(()=>{});
