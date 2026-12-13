@@ -257,6 +257,20 @@ $('exportDraft').addEventListener('click',()=>{
  setStatus('تم تصدير المسودة. الملف لا ينشر أي تعديل.');
 });
 async function refreshSources(){
+ // A server-approved publication is the source of truth; bundled HTML is fallback.
+ try{
+   const response=await fetch('../../published/rosters.json?admin_source='+Date.now(),{cache:'no-store'});
+   if(response.ok){
+     const data=await response.json();
+     if(data?.version===1&&isModel(data)){
+       published={recall:data.recall,sms:data.sms,shooting:data.shooting,
+         availability:data.availability};
+       if(!hasDraft){draft=clone(published);render();}
+       $('sourceStatus').textContent='تمت قراءة أحدث كشف معتمد من GitHub.';
+       return;
+     }
+   }
+ }catch(error){console.warn('Published roster JSON unavailable',error);}
  const bust='?admin_source='+Date.now();
  const urls={recall:'../index.html'+bust,sms:'../../sms/index.html'+bust,shooting:'../../ramaya/index.html'+bust};
  const response=await Promise.all(Object.entries(urls).map(async([key,url])=>{
@@ -285,6 +299,20 @@ async function refreshSources(){
  if(!hasDraft){draft=clone(published);render();}
  $('sourceStatus').textContent='تمت قراءة الأسماء والمواعيد من الكشوف المنشورة.';
 }
+window.VIPQTRDraft={
+ getPublishData(){
+   const issue=validate();
+   if(issue)throw new Error(issue);
+   return clone(draft);
+ },
+ markPublished(){
+   published=clone(draft);
+   try{localStorage.removeItem(STORE);}catch(_){}
+   hasDraft=false;
+   setStatus('تم نشر التعديلات بنجاح. تظهر على الكشوف بعد تحديثها.');
+ },
+ setStatus
+};
 loadDraft();
 render();
 setTab('availability');
