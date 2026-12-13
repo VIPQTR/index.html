@@ -294,13 +294,15 @@ async function route(req,res,path){
     t.update(publisher.ref,{usedToPublish:true});
   });
   const result=await publishedFile(clean,{id:publisher.id,label:publisher.member.label});
-  await Promise.all([
+  const logs=await Promise.allSettled([
     memberRef(publisher.id).update({lastPublishedAt:ms()}),
     coll("audit").add({memberId:publisher.id,label:publisher.member.label,
       at:ms(),commit:result.commit,counts:{
         recall:clean.recall.length,sms:clean.sms.length,shooting:clean.shooting.length,
         unavailable:clean.availability.length}})
   ]);
+  if(logs.some(x=>x.status==="rejected"))
+    console.error("Roster published; audit/last-published record could not be fully saved.");
   return json(res,200,{ok:true,commit:result.commit,
     url:"https://vipqtr.github.io/index.html/istidaa/"});
  }
