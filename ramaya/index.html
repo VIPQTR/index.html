@@ -147,7 +147,7 @@ if(published?.shooting?.length){
    const countLabel=count===1?'مشارك واحد':count===2?'مشاركان':count+' مشاركين';
    const card=node('section','shoot-card');
    card.dataset.date=item.date;
-   card.setAttribute('aria-label',weekday+' '+month+'/'+date+'/2026، '+countLabel);
+   card.setAttribute('aria-label',weekday+' '+month+'/'+date+'/'+item.date.slice(0,4)+'، '+countLabel);
    const head=node('div','day-head'),dateBundle=node('div','date-bundle');
    dateBundle.appendChild(node('span','day-name',weekday));
    const numeric=node('strong','numeric-date',month+'/'+date);
