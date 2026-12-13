@@ -123,9 +123,58 @@ main{max-width:850px;margin:auto;padding:14px 12px calc(22px + env(safe-area-ins
  </div>
 </div>
 </main>
+<script src="../istidaa/published-loader.js?v=1"></script>
 <script>
-(()=>{
+(async()=>{
 'use strict';
+// Replace the bundled fallback cards only if a valid published snapshot exists.
+const published=await window.VIPQTRPublished.load();
+if(published?.shooting?.length){
+ const root=document.getElementById('shootScroll');
+ const week=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+ const node=(tag,cls,txt)=>{
+   const el=document.createElement(tag);
+   if(cls)el.className=cls;
+   if(txt!==undefined)el.textContent=txt;
+   return el;
+ };
+ const makeCard=item=>{
+   const day=new Date(item.date+'T00:00:00Z');
+   const weekday=week[day.getUTCDay()],month=item.date.slice(5,7),date=item.date.slice(8,10);
+   const pairs=item.lines.split(/\r?\n/).map(s=>s.trim()).filter(Boolean)
+    .map(s=>s.split(/\s+\+\s+/).map(v=>v.trim()).filter(Boolean));
+   const count=pairs.reduce((n,group)=>n+group.length,0);
+   const countLabel=count===1?'مشارك واحد':count===2?'مشاركان':count+' مشاركين';
+   const card=node('section','shoot-card');
+   card.dataset.date=item.date;
+   card.setAttribute('aria-label',weekday+' '+month+'/'+date+'/2026، '+countLabel);
+   const head=node('div','day-head'),dateBundle=node('div','date-bundle');
+   dateBundle.appendChild(node('span','day-name',weekday));
+   const numeric=node('strong','numeric-date',month+'/'+date);
+   numeric.dir='ltr';
+   dateBundle.appendChild(numeric);
+   dateBundle.appendChild(node('span','year',item.date.slice(0,4)));
+   const info=node('div','day-info');
+   info.appendChild(node('span','participants',countLabel));
+   const flag=node('span','today-flag','موعد اليوم');
+   flag.hidden=true;info.appendChild(flag);
+   head.append(dateBundle,info);
+   const list=node('div','pair-list');
+   for(const names of pairs){
+     const box=node('div',names.length===1?'pair-box single':'pair-box');
+     box.setAttribute('role','group');box.setAttribute('aria-label',names.join(' مع '));
+     box.appendChild(node('span','pair-name',names[0]));
+     if(names[1]){
+       const plus=node('span','pair-plus','+');plus.setAttribute('aria-hidden','true');
+       box.append(plus,node('span','pair-name',names[1]));
+     }
+     list.appendChild(box);
+   }
+   card.append(head,list);
+   return card;
+ };
+ root.replaceChildren(...published.shooting.map(makeCard));
+}
 const rows=[...document.querySelectorAll('.shoot-card')];
 const formatter=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Qatar',year:'numeric',month:'2-digit',day:'2-digit'});
 function qatarDay(){
