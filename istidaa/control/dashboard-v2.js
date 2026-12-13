@@ -5,7 +5,7 @@ const STORE='vipqtr_roster_dashboard_draft_v2';
 const LEGACY='istidaa_control_draft_v1';
 const clone=o=>JSON.parse(JSON.stringify(o));
 const seed=JSON.parse($('rosterSeed').textContent);
-let published=clone(seed),draft=clone(seed),hasDraft=false;
+let published=clone(seed),draft=clone(seed),hasDraft=false,basePublishedAt=null;
 let activeTab='availability';
 function escapeHtml(value){
  return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -21,7 +21,7 @@ function safeRead(key){
 function setStatus(message){$('draftStatus').textContent=message;}
 function persist(){
  try{
-  localStorage.setItem(STORE,JSON.stringify({version:2,data:draft,savedAt:new Date().toISOString()}));
+  localStorage.setItem(STORE,JSON.stringify({version:2,data:draft,basePublishedAt,savedAt:new Date().toISOString()}));
   hasDraft=true;
   setStatus('تم حفظ التعديلات تلقائياً على هذا الجهاز فقط. لم تُنشر بعد.');
  }catch(_){setStatus('تعذر حفظ المسودة تلقائياً. استخدم تصدير الملف للاحتفاظ بها.');}
@@ -32,7 +32,7 @@ function isModel(x){
 function loadDraft(){
  const saved=safeRead(STORE);
  if(saved?.version===2&&isModel(saved.data)){
-  draft=clone(saved.data);hasDraft=true;
+  draft=clone(saved.data);basePublishedAt=saved.basePublishedAt??null;hasDraft=true;
   setStatus('تم استرجاع مسودتك المحفوظة على هذا الجهاز.');
   return;
  }
@@ -265,7 +265,7 @@ async function refreshSources(){
      if(data?.version===1&&isModel(data)){
        published={recall:data.recall,sms:data.sms,shooting:data.shooting,
          availability:data.availability};
-       if(!hasDraft){draft=clone(published);render();}
+       if(!hasDraft){basePublishedAt=data.updatedAt??null;draft=clone(published);render();}
        $('sourceStatus').textContent='تمت قراءة أحدث كشف معتمد من GitHub.';
        return;
      }
@@ -305,8 +305,10 @@ window.VIPQTRDraft={
    if(issue)throw new Error(issue);
    return clone(draft);
  },
- markPublished(){
+ getBasePublishedAt(){return basePublishedAt;},
+ markPublished(updatedAt){
    published=clone(draft);
+   basePublishedAt=updatedAt??null;
    try{localStorage.removeItem(STORE);}catch(_){}
    hasDraft=false;
    setStatus('تم نشر التعديلات بنجاح. تظهر على الكشوف بعد تحديثها.');
