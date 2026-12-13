@@ -76,15 +76,22 @@ async function requireOwner(req){
  guard(auth.member.role==="owner","هذه الصلاحية للمسؤول الرئيسي فقط.",403);
  return auth;
 }
-async function publishedFile(data,actor){
+async function publishedFile(data,actor,basePublishedAt){
  const url="https://api.github.com/repos/VIPQTR/index.html/contents/published/rosters.json";
  const headers={Accept:"application/vnd.github+json",
   Authorization:"Bearer "+GITHUB_TOKEN.value(),"X-GitHub-Api-Version":"2022-11-28",
   "User-Agent":"VIPQTR-Secure-Publisher","Content-Type":"application/json"};
  const existing=await fetch(url,{headers});
  let sha;
- if(existing.status===200){const info=await existing.json();sha=info.sha;}
- else guard(existing.status===404,"تعذر قراءة ملف الكشف على GitHub.",502);
+ if(existing.status===200){
+   const info=await existing.json();
+   sha=info.sha;
+   const existingText=Buffer.from(info.content||"","base64").toString("utf8");
+   let current;
+   try{current=JSON.parse(existingText);}catch(_){throw error("تعذر قراءة بيانات النشر السابقة.",502);}
+   guard((current.updatedAt??null)===(basePublishedAt??null),
+     "تم نشر تعديل أحدث من جهاز آخر. راجع الكشف المنشور قبل إعادة النشر.",409);
+ }else guard(existing.status===404,"تعذر قراءة ملف الكشف على GitHub.",502);
  const content=JSON.stringify({version:1,updatedAt:new Date().toISOString(),
   updatedBy:actor.label,recall:data.recall,availability:data.availability,
   sms:data.sms,shooting:data.shooting},null,2)+"\n";
@@ -293,7 +300,7 @@ async function route(req,res,path){
       "انتهت صلاحية التحقق. أكّد Face ID مجدداً.",401);
     t.update(publisher.ref,{usedToPublish:true});
   });
-  const result=await publishedFile(clean,{id:publisher.id,label:publisher.member.label});
+  const result=await publishedFile(clean,{id:publisher.id,label:publisher.member.label},body.basePublishedAt);
   const logs=await Promise.allSettled([
     memberRef(publisher.id).update({lastPublishedAt:ms()}),
     coll("audit").add({memberId:publisher.id,label:publisher.member.label,
