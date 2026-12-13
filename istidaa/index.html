@@ -273,8 +273,9 @@
  </div>
  <script src="./roster-core.js"></script>
  <script src="./firebase-config.js"></script>
+ <script src="./published-loader.js?v=1"></script>
  <script>
- (()=>{
+ (async()=>{
    'use strict';
 
    // A same-origin shooting iframe should grow to fit all its date cards.
@@ -370,13 +371,20 @@
    // Read the six-person sequence from the original approved roster.
    // The same six employees recur in exactly the same order, one per calendar day.
    const originals=Array.from(wheel.querySelectorAll('.wheel-item'));
-   const staff=originals.slice(0,6).map(row=>({
+   let staff=originals.slice(0,6).map(row=>({
      name:row.querySelector('.person').textContent.trim(),
      phone:row.querySelector('.phone-button').dataset.phone,
      template:row
    }));
-   if(staff.length!==6 || new Set(staff.map(p=>p.name)).size!==6 ||
-     staff.some(p=>!/^\d{8}$/.test(p.phone)))return;
+   // Published assignments take precedence; static markup stays as a fallback.
+   const published=await window.VIPQTRPublished.load();
+   if(published?.recall?.length){
+     staff=published.recall.map(person=>({
+       name:person.name,phone:person.phone,template:originals[0]
+     }));
+   }
+   if(!staff.length||staff.length>100||
+     staff.some(p=>!p.name||!/^\d{8}$/.test(p.phone)))return;
 
    const DAY=86400000;
    const baseUtc=Date.UTC(2026,10,30);
@@ -390,6 +398,15 @@
 
    const BATCH_SIZE=9;
    let livePlan=null;
+   if(published?.recall?.length){
+     const employeeIds=staff.map((p,i)=>({id:'staff_'+i,name:p.name,phone:p.phone}));
+     const idByName=new Map(employeeIds.map(p=>[p.name,p.id]));
+     const absent=(published.availability||[]).map((p,i)=>({
+       id:'absence_'+i,employeeId:idByName.get(p.name),from:p.from,to:p.to
+     })).filter(p=>p.employeeId);
+     try{livePlan=window.IstidaaSchedule.buildPlan(employeeIds,absent);}
+     catch(error){console.warn('Published absence schedule could not be applied',error);}
+   }
    let rows=[],rangeStart=0,rangeEnd=-1,activeIndex=-1,ticking=false;
    function makeRow(offset){
      const d=new Date(baseUtc+offset*DAY);
