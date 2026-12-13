@@ -63,13 +63,59 @@
   <button class="btn primary" type="button" id="saveDraft">حفظ المسودة</button>
   <button class="btn" type="button" id="exportDraft">تصدير ملف التعديلات</button>
   <button class="btn" type="button" id="resetDraft">استعادة المنشور</button>
-  <button class="btn primary" type="button" id="publish" disabled title="يحتاج خدمة تحقق آمنة قبل التفعيل">نشر التعديلات</button>
+  <button class="btn primary" type="button" id="publish" disabled title="يُفعّل عند اتصال الخدمة وتخويل المخوّل">نشر التعديلات</button>
  </div>
  <div class="status" role="status" aria-live="polite" id="draftStatus">لا توجد تعديلات منشورة من هذه الصفحة.</div>
 </section>
-<footer>يُسمح بتسمية الشخص المخول بأي اسم أو حرف واحد عند تفعيل إدارة المخولين. لا توجد حسابات مستخدمين في هذه الواجهة.</footer>
+<section class="exportbar" aria-label="خدمة النشر الآمنة">
+ <h3>نشر الكشوف باستخدام Face ID</h3>
+ <p class="sub">التحكم دون حساب. يجب إعداد خدمة Firebase مرة واحدة، ثم يتأكد كل شخص مخوّل من هويته بمفتاح المرور قبل النشر.</p>
+ <div class="field">
+  <label for="serviceAddress">عنوان خدمة النشر الخلفية (Firebase)</label>
+  <input type="url" id="serviceAddress" dir="ltr" autocomplete="url" placeholder="https://europe-west1-...cloudfunctions.net/rosterApi">
+ </div>
+ <div class="actions"><button class="btn" id="connectPublisher" type="button">ربط الخدمة والتحقق</button>
+  <button class="btn primary" id="authButton" type="button" disabled>تأكيد Face ID / مفتاح المرور</button></div>
+ <div class="status" id="publisherStatus" role="status" aria-live="polite">لم تُربط خدمة النشر بعد.</div>
+
+ <div id="setupOwner" hidden>
+  <div class="line-divider"></div>
+  <h3>تخويل المسؤول الأساسي — مرة واحدة فقط</h3>
+  <p class="sub">بعد نشر الخدمة، أدخل مفتاح التأسيس الطويل الذي ضبطته في Firebase. لا يُحفظ هذا المفتاح في الموقع.</p>
+  <div class="field"><label for="ownerLabel">اسم المسؤول — يسمح بحرف واحد</label>
+   <input id="ownerLabel" maxlength="50" autocomplete="off" placeholder="مثلاً: أ"></div>
+  <div class="field" style="margin-top:9px"><label for="ownerSetupSecret">مفتاح التأسيس السري (24 حرفاً على الأقل)</label>
+   <input id="ownerSetupSecret" type="password" autocomplete="off"></div>
+  <div class="actions"><button id="registerOwner" class="btn primary" type="button">تخويل هذا الجهاز باستخدام Face ID</button></div>
+ </div>
+ <div id="setupInvite" hidden>
+  <div class="line-divider"></div>
+  <h3>قبول دعوة التخويل</h3>
+  <p class="sub">يختر المسؤول الاسم، ويمكن أن يكون حرفاً واحداً. اضغط للتسجيل باستخدام Face ID.</p>
+  <div class="field"><label for="inviteSecret">رمز الدعوة المرسَل إليك</label>
+   <input id="inviteSecret" type="text" dir="ltr" autocomplete="off"></div>
+  <div class="actions"><button id="registerInvite" class="btn primary" type="button">قبول التخويل باستخدام Face ID</button></div>
+ </div>
+ <div id="memberAdmin" hidden>
+  <div class="line-divider"></div>
+  <h3>إدارة الأشخاص المخوّلين</h3>
+  <p class="sub">اختر أي اسم أو حرف، وأرسل رابط التخويل للشخص المطلوب. يمكنك تعديل الاسم أو إلغاء الصلاحية لاحقاً.</p>
+  <div class="field"><label for="newMemberLabel">اسم المخوّل الجديد</label>
+   <input id="newMemberLabel" maxlength="50" placeholder="اسم أو حرف واحد"></div>
+  <div class="actions"><button id="createInvite" class="btn" type="button">إنشاء دعوة تخويل (30 دقيقة)</button>
+   <button id="copyInvite" class="btn" type="button">نسخ الدعوة</button></div>
+  <div class="field"><label for="inviteLink">رابط دعوة التخويل</label>
+   <input id="inviteLink" type="text" dir="ltr" readonly></div>
+  <div class="list" id="memberList" style="margin-top:14px"></div>
+  <h3>سجل عمليات النشر</h3>
+  <div class="list" id="publisherAudit"></div>
+ </div>
+</section>
+<footer>لا يُطلب تسجيل حساب. صلاحية النشر مرتبطة بمفتاح مرور يُتحقّق منه على الخادم، وليس برمز مكشوف في الصفحة.</footer>
 </main>
 <script id="rosterSeed" type="application/json">{"recall":[{"name":"يحيى قاسم الخلاقي","phone":"33357667"},{"name":"المزمل أبوبكر","phone":"30350041"},{"name":"عبدالله جابر المري","phone":"55262690"},{"name":"يوسف صالح العمري","phone":"30033299"},{"name":"يوسف صالح اليافعي","phone":"30753057"},{"name":"أحمد الطيب","phone":"70556555"}],"sms":[{"from":"2026-11-15","to":"2026-11-21","name":"يونس إسماعيل","phone":"70141359"},{"from":"2026-11-22","to":"2026-11-28","name":"محمد صالح المحمد","phone":"39943955"},{"from":"2026-11-29","to":"2026-12-05","name":"يوسف صالح اليافعي","phone":"30753057"},{"from":"2026-12-06","to":"2026-12-12","name":"بخيت فرج المري","phone":"55399808"},{"from":"2026-12-13","to":"2026-12-19","name":"محمد تركي المري","phone":"55119302"},{"from":"2026-12-20","to":"2026-12-26","name":"عبدالله جابر المري","phone":"55262690"},{"from":"2026-12-27","to":"2027-01-02","name":"عرفان محمد","phone":"50005294"},{"from":"2027-01-03","to":"2027-01-09","name":"وليد عثمان حنيف","phone":"30599953"},{"from":"2027-01-10","to":"2027-01-16","name":"سعيد محمد القريصي","phone":"50255533"},{"from":"2027-01-17","to":"2027-01-23","name":"مشعل مسفر القحطاني","phone":"50802288"},{"from":"2027-01-24","to":"2027-01-30","name":"عبدالعزيز راشد الدهمان","phone":"77786886"},{"from":"2027-01-31","to":"2027-02-06","name":"محمد خالد الهاجري","phone":"52000788"},{"from":"2027-02-07","to":"2027-02-13","name":"يحيى قاسم الخلاقي","phone":"33357667"},{"from":"2027-02-14","to":"2027-02-20","name":"المزمل أبوبكر","phone":"30350041"},{"from":"2027-02-21","to":"2027-02-27","name":"طارق الطيب","phone":"66970557"},{"from":"2027-02-28","to":"2027-03-06","name":"أواب صلاح الدين","phone":"77222989"},{"from":"2027-03-07","to":"2027-03-13","name":"أحمد الطيب","phone":"70556555"},{"from":"2027-03-14","to":"2027-03-20","name":"يوسف صالح العمري","phone":"30033299"}],"shooting":[{"date":"2026-12-06","lines":"حمد راشد المري"},{"date":"2026-12-07","lines":"احمد علي العبدالله + مبارك احمد الراشدي\nسعود فرحان العنزي"},{"date":"2026-12-08","lines":"سعيد عبدالعزيز العيد\nتميم محاضر اليافعي + محمد يوسف الحر"},{"date":"2026-12-09","lines":"ناصر فارس السميطي"},{"date":"2026-12-10","lines":"عبدالرحمن مبارك الدوسري + مبارك ناصر السليطي"},{"date":"2026-12-13","lines":"راشد محمد المهندي + سعود محمد اللواء\nراشد علي المري + طلال حسن الحمادي"},{"date":"2026-12-14","lines":"الدانة محمد الدوسري"}],"availability":[]}</script>
-<script src="./dashboard-v2.js?v=1" defer></script>
+<script src="https://unpkg.com/@simplewebauthn/browser@14.1.0/dist/bundle/index.umd.min.js" defer></script>
+<script src="./dashboard-v2.js?v=2" defer></script>
+<script src="./publisher-client.js?v=1" defer></script>
 </body>
 </html>
