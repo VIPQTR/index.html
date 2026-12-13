@@ -262,10 +262,38 @@
    <button class="cancel" id="cancel" type="button">إلغاء</button>
   </section>
  </div>
+ <script src="../istidaa/published-loader.js?v=1"></script>
  <script>
- (()=>{
+ (async()=>{
    'use strict';
+   const published=await window.VIPQTRPublished.load();
    const wheel=document.getElementById('wheel');
+   if(published?.sms?.length){
+     const fallback=wheel.querySelector('.wheel-item');
+     const dateParts=iso=>{const [y,m,d]=iso.split('-');return {year:y,md:m+'/'+d};};
+     const createRow=(person,i)=>{
+       const row=fallback.cloneNode(true);
+       row.dataset.index=String(i);
+       row.dataset.date=person.from;
+       row.dataset.end=person.to;
+       row.querySelector('.person').textContent=person.name;
+       const from=dateParts(person.from),to=dateParts(person.to);
+       row.querySelector('.weekday span').textContent=from.md;
+       row.querySelector('.weekday small').textContent=from.year;
+       row.querySelector('.date span').textContent=to.md;
+       row.querySelector('.date small').textContent=to.year;
+       const phone=row.querySelector('.phone-button');
+       phone.dataset.name=person.name;
+       phone.dataset.phone=person.phone;
+       phone.setAttribute('aria-label','خيارات الاتصال بـ '+person.name+' على الرقم '+person.phone);
+       phone.querySelector('b').textContent=person.phone;
+       row.setAttribute('aria-label',person.name+'، من '+from.md+'/'+from.year+' إلى '+to.md+'/'+to.year);
+       row.classList.remove('active','near');
+       row.removeAttribute('aria-current');
+       return row;
+     };
+     wheel.replaceChildren(...published.sms.map(createRow));
+   }
    const rows=Array.from(wheel.querySelectorAll('.wheel-item'));
    const now=new Date();
    const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
