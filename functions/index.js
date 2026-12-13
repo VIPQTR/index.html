@@ -184,19 +184,19 @@ async function route(req,res,path){
   await db.runTransaction(async t=>{
     const current=await t.get(ref);
     guard(current.exists&&current.data().expiresAt>ms(),"انتهت صلاحية الطلب.",409);
-    if(flow.mode==="bootstrap"){
-      const owner=await t.get(OWNER);
-      guard(!owner.exists,"المسؤول الأساسي مسجل بالفعل.",409);
-      t.create(OWNER,{memberId:flow.memberId,createdAt:ms()});
-    }else{
-      const invRef=coll("invites").doc(flow.inviteId);
-      const inv=await t.get(invRef);
-      guard(inv.exists&&!inv.data().used&&inv.data().expiresAt>ms(),"الدعوة مستخدمة أو منتهية.",409);
-      t.update(invRef,{used:true,usedAt:ms(),memberId:flow.memberId});
-    }
+    // Firestore transactions must complete all reads before their first write.
     const credRef=coll("credentials").doc(cred.id);
     const exists=await t.get(credRef);
     guard(!exists.exists,"مفتاح المرور مسجل سابقاً.",409);
+    const ownerOrInviteRef=flow.mode==="bootstrap"?OWNER:coll("invites").doc(flow.inviteId);
+    const gate=await t.get(ownerOrInviteRef);
+    if(flow.mode==="bootstrap"){
+      guard(!gate.exists,"المسؤول الأساسي مسجل بالفعل.",409);
+      t.create(OWNER,{memberId:flow.memberId,createdAt:ms()});
+    }else{
+      guard(gate.exists&&!gate.data().used&&gate.data().expiresAt>ms(),"الدعوة مستخدمة أو منتهية.",409);
+      t.update(ownerOrInviteRef,{used:true,usedAt:ms(),memberId:flow.memberId});
+    }
     t.create(memberRef(flow.memberId),{label:flow.label,
       role:flow.mode==="bootstrap"?"owner":"publisher",active:true,createdAt:ms(),
       lastPublishedAt:null,lastAuthAt:null});
