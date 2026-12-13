@@ -92,7 +92,8 @@ async function publishedFile(data,actor,basePublishedAt){
    guard((current.updatedAt??null)===(basePublishedAt??null),
      "تم نشر تعديل أحدث من جهاز آخر. راجع الكشف المنشور قبل إعادة النشر.",409);
  }else guard(existing.status===404,"تعذر قراءة ملف الكشف على GitHub.",502);
- const content=JSON.stringify({version:1,updatedAt:new Date().toISOString(),
+ const updatedAt=new Date().toISOString();
+ const content=JSON.stringify({version:1,updatedAt,
   updatedBy:actor.label,recall:data.recall,availability:data.availability,
   sms:data.sms,shooting:data.shooting},null,2)+"\n";
  const payload={message:"Publish duty rosters (authorized: "+actor.id.slice(0,8)+")",
@@ -102,7 +103,7 @@ async function publishedFile(data,actor,basePublishedAt){
  if(result.status===409||result.status===422)throw error("حدث تعارض في النشر. أعد تحميل البيانات وحاول مجدداً.",409);
  if(!result.ok)throw error("لم ينجح تحديث GitHub. تحقق من صلاحية المفتاح وإعدادات المستودع.",502);
  const response=await result.json();
- return {commit:response.commit?.sha||"",sha:response.content?.sha||""};
+ return {commit:response.commit?.sha||"",sha:response.content?.sha||"",updatedAt};
 }
 function normalize(input){
  guard(input&&typeof input==="object","بيانات النشر ناقصة.");
@@ -310,7 +311,7 @@ async function route(req,res,path){
   ]);
   if(logs.some(x=>x.status==="rejected"))
     console.error("Roster published; audit/last-published record could not be fully saved.");
-  return json(res,200,{ok:true,commit:result.commit,
+  return json(res,200,{ok:true,commit:result.commit,updatedAt:result.updatedAt,
     url:"https://vipqtr.github.io/index.html/istidaa/"});
  }
  throw error("هذا المسار غير موجود.",404);
