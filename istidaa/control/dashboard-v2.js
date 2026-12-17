@@ -80,6 +80,12 @@ function rowFields(item,i,entity,withDates){
   '<div class="fields dates"><div class="field"><label>من</label><input data-entity="'+entity+'" data-i="'+i+'" data-field="from" type="date" value="'+escapeHtml(item.from)+'"></div>'+
   '<div class="field"><label>إلى</label><input data-entity="'+entity+'" data-i="'+i+'" data-field="to" type="date" value="'+escapeHtml(item.to)+'"></div></div>':'');
 }
+function refreshAbsenceNames(){
+ const dropdown=$('absenceName'),prev=dropdown.value;
+ const names=[...new Set([...draft.recall,...draft.sms].map(p=>p.name?.trim()).filter(Boolean))];
+ dropdown.innerHTML=names.map(name=>'<option value="'+escapeHtml(name)+'">'+escapeHtml(name)+'</option>').join('');
+ if(names.includes(prev))dropdown.value=prev;
+}
 function renderRecall(){
  $('staffCount').textContent=draft.recall.length+' موظفين';
  $('recallList').innerHTML=draft.recall.map((p,i)=>
@@ -89,7 +95,7 @@ function renderRecall(){
   '<button class="btn danger small-btn" data-entity="recall" data-act="remove" data-i="'+i+'">حذف</button></div></div>'+
   rowFields(p,i,'recall',false)+'</div>'
  ).join('')||'<div class="empty">لا يوجد موظفون.</div>';
- $('absenceName').innerHTML=draft.recall.map(p=>'<option value="'+escapeHtml(p.name)+'">'+escapeHtml(p.name)+'</option>').join('');
+ refreshAbsenceNames();
  renderAbsences();
 }
 function renderAbsences(){
@@ -101,6 +107,7 @@ function renderAbsences(){
  ).join('')||'<div class="empty">لا توجد فترات عدم تواجد في المسودة.</div>';
 }
 function renderSms(){
+ refreshAbsenceNames();
  $('smsCount').textContent=draft.sms.length+' تكليفاً';
  $('smsList').innerHTML=draft.sms.map((p,i)=>
   '<div class="item"><div class="item-head"><strong>التكليف '+(i+1)+'</strong><div class="controls">'+
@@ -141,6 +148,7 @@ function applyInput(e){
  const i=Number(el.dataset.i);
  if(!Number.isInteger(i)||!draft[entity][i])return;
  draft[entity][i][field]=el.value;
+ if((entity==='recall'||entity==='sms')&&field==='name')refreshAbsenceNames();
  persist();
 }
 for(const id of ['recallList','smsList','shootList']){
@@ -222,7 +230,7 @@ function validate(){
   if(!p.name?.trim()||!/^\d{8}$/.test(p.phone||''))return 'التواجد: الاسم أو رقم الهاتف غير صالح في السطر '+(i+1)+'.';
  }
  for(const [i,p] of draft.availability.entries()){
-  if(!draft.recall.some(x=>x.name===p.name)||!validDate(p.from)||!validDate(p.to)||p.from>p.to)return 'التواجد: فترة غير صالحة في السطر '+(i+1)+'.';
+  if(![...draft.recall,...draft.sms].some(x=>x.name===p.name)||!validDate(p.from)||!validDate(p.to)||p.from>p.to)return 'التواجد: فترة غير صالحة في السطر '+(i+1)+'.';
  }
  for(const [i,p] of draft.sms.entries()){
   if(!p.name?.trim()||!/^\d{8}$/.test(p.phone||'')||!validDate(p.from)||!validDate(p.to)||p.from>p.to)return 'SMS: راجع الاسم والرقم والتاريخ في التكليف '+(i+1)+'.';
@@ -266,7 +274,9 @@ async function refreshSources(){
        published={recall:data.recall,sms:data.sms,shooting:data.shooting,
          availability:data.availability};
        if(!hasDraft){basePublishedAt=data.updatedAt??null;draft=clone(published);render();}
-       $('sourceStatus').textContent='تمت قراءة أحدث كشف معتمد من GitHub.';
+       $('sourceStatus').textContent=hasDraft&&basePublishedAt!==(data.updatedAt??null)?
+  'تنبيه: الكشوف المنشورة أحدث من مسودتك المحلية. المسودة محفوظة كما هي؛ استخدم «استعادة المنشور» بعد تصدير المسودة إذا أردت عرض الإجازات المنشورة الجديدة.':
+  'تمت قراءة أحدث كشف معتمد من GitHub.';
        return;
      }
    }
