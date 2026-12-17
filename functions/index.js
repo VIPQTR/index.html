@@ -119,7 +119,7 @@ function normalize(input){
  });
  guard(new Set(employees.map(p=>p.phone)).size===employees.length,"أرقام هواتف مكررة في كشف التواجد.");
  const absent=availability.map((p,i)=>{
-  guard(employees.some(x=>x.name===p.name)&&isDate(p.from)&&isDate(p.to)&&
+  guard((employees.some(x=>x.name===p.name)||sms.some(x=>x?.name===p.name))&&isDate(p.from)&&isDate(p.to)&&
     p.from<=p.to&&utcDay(p.to)-utcDay(p.from)<=3660,"فترة عدم تواجد غير صحيحة: "+(i+1));
   return {id:String(p.id||randomUUID()).slice(0,100),name:p.name,from:p.from,to:p.to};
  });
