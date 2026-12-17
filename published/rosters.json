@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": null,
-  "updatedBy": null,
+  "updatedAt": "2026-12-17T12:08:50.623Z",
+  "updatedBy": "GitHub direct update at user's request",
   "recall": [
     {
       "name": "يحيى قاسم الخلاقي",
@@ -168,5 +168,30 @@
       "lines": "الدانة محمد الدوسري"
     }
   ],
-  "availability": []
+  "availability": [
+    {
+      "id": "leave-yahya-20261220",
+      "name": "يحيى قاسم الخلاقي",
+      "from": "2026-12-20",
+      "to": "2026-12-31"
+    },
+    {
+      "id": "leave-ahmad-20261220",
+      "name": "أحمد الطيب",
+      "from": "2026-12-20",
+      "to": "2026-12-24"
+    },
+    {
+      "id": "leave-abdullah-20261216",
+      "name": "عبدالله جابر المري",
+      "from": "2026-12-16",
+      "to": "2027-01-31"
+    },
+    {
+      "id": "leave-muhammad-turki-20261212",
+      "name": "محمد تركي المري",
+      "from": "2026-12-12",
+      "to": "2027-01-31"
+    }
+  ]
 }
