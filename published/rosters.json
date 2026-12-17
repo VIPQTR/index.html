@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T12:08:50.623Z",
+  "updatedAt": "2026-12-17T14:29:26.536Z",
   "updatedBy": "GitHub direct update at user's request",
   "recall": [
     {
@@ -170,15 +170,15 @@
   ],
   "availability": [
     {
-      "id": "leave-yahya-20261220",
+      "id": "leave-yahya-20261218",
       "name": "يحيى قاسم الخلاقي",
-      "from": "2026-12-20",
+      "from": "2026-12-18",
       "to": "2026-12-31"
     },
     {
-      "id": "leave-ahmad-20261220",
+      "id": "leave-ahmad-20261218",
       "name": "أحمد الطيب",
-      "from": "2026-12-20",
+      "from": "2026-12-18",
       "to": "2026-12-24"
     },
     {
