@@ -181,7 +181,7 @@
   <nav class="roster-tabs" role="tablist" aria-label="اختيار الكشف">
     <button type="button" class="roster-tab" id="tabRecall" role="tab" aria-selected="true" aria-controls="recallPanel">كشف الاستدعاء</button>
     <button type="button" class="roster-tab" id="tabSms" role="tab" aria-selected="false" aria-controls="smsPanel">كشف SMS</button>
-    <button type="button" class="roster-tab" id="tabShoot" role="tab" aria-selected="false" aria-controls="shootPanel">كشف الرماية</button>
+    <button type="button" class="roster-tab" id="tabShoot" role="tab" aria-selected="false" aria-controls="shootPanel" hidden>كشف الرماية</button>
   </nav>
   <div id="recallPanel" role="tabpanel" aria-labelledby="tabRecall">
 
@@ -254,7 +254,7 @@
   </div>
   <section id="smsPanel" role="tabpanel" aria-labelledby="tabSms" hidden>
     <div class="sms-container">
-      <iframe id="smsFrame" class="sms-iframe" title="كشف رسائل SMS الأسبوعي" data-src="../sms/?embedded=1&amp;v=20261206-no-edge-gaps" loading="lazy"></iframe>
+      <iframe id="smsFrame" class="sms-iframe" title="كشف رسائل SMS الأسبوعي" data-src="../sms/?embedded=1&amp;v=20261217-leave-refresh" loading="lazy"></iframe>
     </div>
   </section>
   <section id="shootPanel" role="tabpanel" aria-labelledby="tabShoot" hidden>
@@ -273,7 +273,7 @@
  </div>
  <script src="./roster-core.js"></script>
  <script src="./firebase-config.js"></script>
- <script src="./published-loader.js?v=1"></script>
+ <script src="./published-loader.js?v=2"></script>
  <script>
  (async()=>{
    'use strict';
@@ -312,7 +312,8 @@
                sms:document.getElementById('tabSms'),
                shoot:document.getElementById('tabShoot')};
    function selectRoster(target){
-     if(!panels[target])return;
+     // Shooting remains intact but is temporarily hidden from the public home page.
+     if(!['recall','sms'].includes(target)||!panels[target])return;
      const titles={recall:'كشف الاستدعاء اليومي',sms:'كشف رسائل SMS الأسبوعي',shoot:'كشف الرماية'};
      document.getElementById('rosterHeading').textContent=titles[target];
      document.title=titles[target];
@@ -334,20 +335,19 @@
      tab.addEventListener('keydown',event=>{
        if(event.key!=='ArrowRight'&&event.key!=='ArrowLeft')return;
        event.preventDefault();
-       const order=['recall','sms','shoot'];
+       const order=['recall','sms'];
        const next=order[(order.indexOf(id)+(event.key==='ArrowLeft'?1:order.length-1))%order.length];
        selectRoster(next);tabs[next].focus();
      });
    }
    // Select the opening roster by Qatar local time, regardless of device timezone.
-   // 05:00–13:29 shooting, 13:30–23:29 SMS, 23:30–04:59 recall.
+   // Shooting is temporarily hidden: morning/overnight open recall; afternoon opens SMS.
    const qatarClock=new Intl.DateTimeFormat('en-GB',{
      timeZone:'Asia/Qatar',hour:'2-digit',minute:'2-digit',hourCycle:'h23'
    });
    function openingRoster(){
      const parts=Object.fromEntries(qatarClock.formatToParts(new Date()).map(p=>[p.type,p.value]));
      const minuteOfDay=Number(parts.hour)*60+Number(parts.minute);
-     if(minuteOfDay>=300 && minuteOfDay<810)return 'shoot';
      if(minuteOfDay>=810 && minuteOfDay<1410)return 'sms';
      return 'recall';
    }
